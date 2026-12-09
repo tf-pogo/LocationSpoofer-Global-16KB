@@ -17,6 +17,25 @@ This repository is a modified source snapshot of **LocationSpoofer 3.0.91**, not
 - **License:** GPL-3.0 (retained; see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md))
 - **Full provenance and modification list:** [UPSTREAM.md](UPSTREAM.md)
 
+## Development and GitHub sync
+
+> **Every code change must be committed and pushed to this GitHub repository.**
+
+This public repository is the canonical source for the 16 KB port. Do not keep project changes only on a local machine, and do not push a private development history directly.
+
+Maintainer checklist:
+
+1. Make the change on a branch.
+2. Build it locally (`./gradlew :app:assembleGlobalDebug`).
+3. Run the 16 KB checks (`zipalign -P 16` and ELF `p_align` verification).
+4. Confirm no API key, keystore, APK, log, or `archive/` content is staged.
+5. Commit and push to `main` (or open a pull request).
+6. Verify the GitHub commit reflects the change.
+
+If you maintain a separate private tree, copy only the source changes into the sanitized public snapshot; never publish private history, credentials, signing material, or build artifacts. Do not rewrite already published history; add new commits instead.
+
+There is currently no GitHub Actions workflow in this repository, so the build and 16 KB verification are manual.
+
 ## Status
 
 - Base: LocationSpoofer `3.0.91` (versionCode `30091`)
