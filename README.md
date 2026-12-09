@@ -5,7 +5,17 @@ An unofficial **16 KB page-size compatible global build** of [LocationSpoofer 3.
 This repository contains **source code only**. No APK, signing key, API key, or proprietary SDK binary is committed.
 
 > This is an independent community port, not an official LocationSpoofer release.
-> It is not affiliated with the upstream author, AMap, Baidu, Google, KernelSU, or LSPosed.
+> It is not a GitHub fork and is not affiliated with the upstream author, AMap, Baidu, Google, KernelSU, or LSPosed.
+
+## Upstream
+
+This repository is a modified source snapshot of **LocationSpoofer 3.0.91**, not the original project.
+
+- **Original project:** [HuangZhuoRui/LocationSpoofer](https://github.com/HuangZhuoRui/LocationSpoofer)
+- **Upstream lineage:** HuangZhuoRui and contributors
+- **3.0.91 baseline:** SuseOAA and contributors
+- **License:** GPL-3.0 (retained; see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md))
+- **Full provenance and modification list:** [UPSTREAM.md](UPSTREAM.md)
 
 ## Status
 
@@ -115,14 +125,14 @@ The global mode hooks system processes. Make sure you have a rollback plan befor
 
 The verified build contains only these arm64 native libraries:
 
-| Library | `p_align` |
-|---|---|
-| `libAMapSDK_MAP_v11_3_100.so` | `0x4000` |
-| `libapssdk.so` | `0x4000` |
-| `libstep_global.so` | `0x4000` |
-| `libshadowhook.so` | `0x4000` |
-| `libshadowhook_nothing.so` | `0x4000` |
-| `libandroidx.graphics.path.so` | `0x4000` |
+| Library                        | `p_align` |
+| ------------------------------ | --------- |
+| `libAMapSDK_MAP_v11_3_100.so`  | `0x4000`  |
+| `libapssdk.so`                 | `0x4000`  |
+| `libstep_global.so`            | `0x4000`  |
+| `libshadowhook.so`             | `0x4000`  |
+| `libshadowhook_nothing.so`     | `0x4000`  |
+| `libandroidx.graphics.path.so` | `0x4000`  |
 
 Check an APK with:
 

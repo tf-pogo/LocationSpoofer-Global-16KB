@@ -15,13 +15,15 @@ The full license text is in `LICENSE`.
 
 ## LocationSpoofer
 
-This repository is a modified community port of **LocationSpoofer 3.0.91**.
+This repository is a modified community port of **LocationSpoofer 3.0.91**. It is not a GitHub fork and is not the original project.
 
-- Original project lineage: HuangZhuoRui/LocationSpoofer and contributors
+- Original project: [HuangZhuoRui/LocationSpoofer](https://github.com/HuangZhuoRui/LocationSpoofer)
+- Original project lineage: HuangZhuoRui and contributors
 - 3.0.91 baseline: SuseOAA and contributors
 - License: GNU General Public License v3.0 (see `LICENSE`)
+- Provenance and modification list: `UPSTREAM.md`
 
-The upstream project and its source are distributed under GPL-3.0. This repository retains that license and the copyright notice in `LICENSE`.
+The upstream project and its source are distributed under GPL-3.0. This repository retains that license and the copyright notice above.
 
 ## Modifications in this port
 
