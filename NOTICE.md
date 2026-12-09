@@ -55,3 +55,11 @@ Android, Google Maps, AMap/Gaode, Baidu, KernelSU, Magisk, APatch, LSPosed, and 
 ## No warranty
 
 This software is provided “as is”, without warranty of any kind. Rooting, LSPosed modules, and system-level hooks can cause data loss or bootloops. Use at your own risk.
+
+## Contact and takedown
+
+Maintainer contact: **zzhe0220@gmail.com**
+
+If you believe any material in this repository or its releases infringes your rights, please contact the address above with the specific URL and details. The relevant content will be reviewed and removed promptly where appropriate.
+
+中文：如认为本项目或 Release 侵犯了你的权益，请联系 **zzhe0220@gmail.com** 并提供具体链接与说明；核实后会尽快删除相关侵权内容。

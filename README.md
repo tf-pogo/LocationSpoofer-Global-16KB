@@ -2,7 +2,7 @@
 
 An unofficial **16 KB page-size compatible global build** of [LocationSpoofer 3.0.91](https://github.com/HuangZhuoRui/LocationSpoofer), for rooted arm64 Android devices using LSPosed.
 
-This repository contains **source code only**. No APK, signing key, API key, or proprietary SDK binary is committed.
+This repository contains **source code only**. No APK, signing key, API key, or proprietary SDK binary is committed. A debug-signed test APK is provided as a GitHub Release asset, not as a repository file.
 
 > This is an independent community port, not an official LocationSpoofer release.
 > It is not a GitHub fork and is not affiliated with the upstream author, AMap, Baidu, Google, KernelSU, or LSPosed.
@@ -47,6 +47,18 @@ There is currently no GitHub Actions workflow in this repository, so the build a
 - 16 KB verification: all six arm64 native libraries have `PT_LOAD p_align = 0x4000`
 - APK ZIP alignment: `zipalign -P 16` passes
 - Signing in this repository: **debug signing only** by default
+
+## Download
+
+See the [Releases page](https://github.com/tf-pogo/LocationSpoofer-Global-16KB/releases).
+
+The first release is [`v3.0.91-16kb`](https://github.com/tf-pogo/LocationSpoofer-Global-16KB/releases/tag/v3.0.91-16kb), containing:
+
+- `LocationSpoofer-3.0.91-globalDebug-arm64-v8a.apk`
+- Debug-signed, for testing only
+- SHA-256: `D8AC2C4A74E7A0D5BD8B4851281674235DEFBEC096605F5A9C92FBACF002A16F`
+
+Read the release notes and the install/rollback section below before installing.
 
 ## What changed from 3.0.91
 
@@ -170,6 +182,20 @@ zipalign -c -P 16 -v 4 your.apk
 - Debug signing is for testing, not for redistribution.
 - No guarantee against third-party detection or anti-cheat systems.
 - No warranty; use at your own risk.
+
+## Contact and takedown
+
+Maintainer contact: **zzhe0220@gmail.com**
+
+If you believe this repository, a release, or any included material infringes your rights, please email the address above with:
+
+- the repository or release URL
+- the specific material concerned
+- a short explanation of your rights and the requested action
+
+I will review the request and remove the relevant content promptly where appropriate.
+
+中文：如认为本项目或 Release 侵犯了你的权益，请发送邮件至 **zzhe0220@gmail.com**，附上具体链接、涉及内容及权利说明；核实后会尽快删除相关侵权内容。
 
 ## License
 
