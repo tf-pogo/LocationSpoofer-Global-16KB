@@ -295,6 +295,7 @@
     <string name="others_header">Other Changes</string>
     <string name="merged_updates_badge">Includes %1$d versions of updates</string>
     <string name="brand_github">GitHub</string>
+    <string name="brand_email">Email</string>
     <string name="brand_telegram">Telegram</string>
     <string name="save_route">Save Route</string>
     <string name="route_name">Route Name</string>

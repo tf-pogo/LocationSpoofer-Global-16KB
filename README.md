@@ -52,11 +52,14 @@ There is currently no GitHub Actions workflow in this repository, so the build a
 
 See the [Releases page](https://github.com/tf-pogo/LocationSpoofer-Global-16KB/releases).
 
-The first release is [`v3.0.91-16kb`](https://github.com/tf-pogo/LocationSpoofer-Global-16KB/releases/tag/v3.0.91-16kb), containing:
+The latest release is [`v3.0.91-16kb-r2`](https://github.com/tf-pogo/LocationSpoofer-Global-16KB/releases/tag/v3.0.91-16kb-r2), containing:
 
 - `LocationSpoofer-3.0.91-globalDebug-arm64-v8a.apk`
 - Debug-signed, for testing only
-- SHA-256: `D8AC2C4A74E7A0D5BD8B4851281674235DEFBEC096605F5A9C92FBACF002A16F`
+- Size: 73,814,429 bytes
+- SHA-256: `C67CB5F8831AF4C874AF75FD1E35EF43DA29595011930F4A96567EC8F4AA5C52`
+
+This build also updates the in-app Info page: it links to the maintainer's GitHub (`github.com/tf-pogo`) and contact email (`zzhe0220@gmail.com`).
 
 Read the release notes and the install/rollback section below before installing.
 
@@ -186,6 +189,10 @@ zipalign -c -P 16 -v 4 your.apk
 ## Contact and takedown
 
 Maintainer contact: **zzhe0220@gmail.com**
+
+GitHub: <https://github.com/tf-pogo>
+
+The app's Info page contains the same two links: `github.com/tf-pogo` and `mailto:zzhe0220@gmail.com`.
 
 If you believe this repository, a release, or any included material infringes your rights, please email the address above with:
 

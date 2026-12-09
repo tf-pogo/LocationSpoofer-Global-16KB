@@ -329,12 +329,12 @@ fun ImportExportDataCard(isDark: Boolean, onImportClick: () -> Unit, onExportCli
 
 @Composable
 fun FooterLinks(isDark: Boolean) {
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 16.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
 
@@ -342,8 +342,8 @@ fun FooterLinks(isDark: Boolean) {
         Box(
             modifier = Modifier
                 .clip(RoundedCornerShape(22.dp))
-                .background(if (isDark) Color(0xFF24292E) else Color(0xFF24292E))
-                .noRippleClickable { uriHandler.openUri("https://github.com/HuangZhuoRui/LocationSpoofer") }
+                .background(Color(0xFF24292E))
+                .noRippleClickable { uriHandler.openUri("https://github.com/tf-pogo") }
                 .padding(horizontal = 16.dp, vertical = 9.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -355,7 +355,7 @@ fun FooterLinks(isDark: Boolean) {
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text = stringResource(R.string.brand_github),
+                    text = "github.com/tf-pogo",
                     color = Color.White,
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Medium
@@ -363,27 +363,25 @@ fun FooterLinks(isDark: Boolean) {
             }
         }
 
-        Spacer(Modifier.width(16.dp))
-
-        // Telegram 胶囊
+        // 邮箱胶囊
         Box(
             modifier = Modifier
                 .clip(RoundedCornerShape(22.dp))
-                .background(if (isDark) Color(0xFF24A1DE).copy(alpha = 0.22f) else Color(0xFFE8F4FA))
-                .noRippleClickable { uriHandler.openUri("https://t.me/+CsxZGItXdW40ZWVl") }
+                .background(AccentBlue.copy(alpha = if (isDark) 0.20f else 0.10f))
+                .noRippleClickable { uriHandler.openUri("mailto:zzhe0220@gmail.com") }
                 .padding(horizontal = 16.dp, vertical = 9.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    painter = androidx.compose.ui.res.painterResource(R.drawable.ic_telegram),
-                    contentDescription = stringResource(R.string.brand_telegram),
-                    tint = Color.Unspecified,
+                    imageVector = Icons.Rounded.Email,
+                    contentDescription = stringResource(R.string.brand_email),
+                    tint = AccentBlue,
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text = stringResource(R.string.brand_telegram),
-                    color = Color(0xFF24A1DE),
+                    text = "zzhe0220@gmail.com",
+                    color = AccentBlue,
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Medium
                 )

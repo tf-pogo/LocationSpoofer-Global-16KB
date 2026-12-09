@@ -300,6 +300,7 @@
     <string name="others_header">其他更新</string>
     <string name="merged_updates_badge">包含 %1$d 个版本的更新</string>
     <string name="brand_github">GitHub</string>
+    <string name="brand_email">邮箱</string>
     <string name="brand_telegram">Telegram</string>
     <string name="wigle_config">WiGLE API 配置</string>
     <string name="custom_wigle_token">WiGLE API 密钥 (Basic Auth Base64)</string>
