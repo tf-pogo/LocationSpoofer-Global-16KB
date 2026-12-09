@@ -1,97 +1,97 @@
 # LocationSpoofer Global 16 KB
 
-An unofficial **16 KB page-size compatible global build** of [LocationSpoofer 3.0.91](https://github.com/HuangZhuoRui/LocationSpoofer), for rooted arm64 Android devices using LSPosed.
+基于 [LocationSpoofer 3.0.91](https://github.com/HuangZhuoRui/LocationSpoofer) 的**非官方 16 KB page size 兼容全局版**，适用于已 Root、使用 LSPosed 的 arm64 Android 设备。
 
-This repository contains **source code only**. No APK, signing key, API key, or proprietary SDK binary is committed. A debug-signed test APK is provided as a GitHub Release asset, not as a repository file.
+本仓库只存放**源码**。APK、签名密钥、API Key 和第三方 SDK 二进制文件不提交到仓库；测试 APK 仅作为 GitHub Release 附件提供。
 
-> This is an independent community port, not an official LocationSpoofer release.
-> It is not a GitHub fork and is not affiliated with the upstream author, AMap, Baidu, Google, KernelSU, or LSPosed.
+> 本项目是独立的社区移植版，不是 LocationSpoofer 官方发布。
+> 它不是 GitHub fork，与上游作者、高德、百度、Google、KernelSU、LSPosed 均无隶属关系。
 
-## Upstream
+## 上游项目
 
-This repository is a modified source snapshot of **LocationSpoofer 3.0.91**, not the original project.
+本仓库是 **LocationSpoofer 3.0.91** 的修改版源码快照，不是原项目。
 
-- **Original project:** [HuangZhuoRui/LocationSpoofer](https://github.com/HuangZhuoRui/LocationSpoofer)
-- **Upstream lineage:** HuangZhuoRui and contributors
-- **3.0.91 baseline:** SuseOAA and contributors
-- **License:** GPL-3.0 (retained; see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md))
-- **Full provenance and modification list:** [UPSTREAM.md](UPSTREAM.md)
+- **原项目：** [HuangZhuoRui/LocationSpoofer](https://github.com/HuangZhuoRui/LocationSpoofer)
+- **上游血统：** HuangZhuoRui 及贡献者
+- **3.0.91 基线：** SuseOAA 及贡献者
+- **许可证：** GPL-3.0（保留；见 [LICENSE](LICENSE) 和 [NOTICE.md](NOTICE.md)）
+- **完整来源与修改清单：** [UPSTREAM.md](UPSTREAM.md)
 
-## Development and GitHub sync
+## 开发与 GitHub 同步
 
-> **Every code change must be committed and pushed to this GitHub repository.**
+> **任何代码变更都必须 commit 并 push 到本 GitHub 仓库。**
 
-This public repository is the canonical source for the 16 KB port. Do not keep project changes only on a local machine, and do not push a private development history directly.
+这个公开仓库是 16 KB 移植版的正式源码来源。不要把项目改动只留在本地，也不要把私有开发历史直接推到公开仓库。
 
-Maintainer checklist:
+维护者检查清单：
 
-1. Make the change on a branch.
-2. Build it locally (`./gradlew :app:assembleGlobalDebug`).
-3. Run the 16 KB checks (`zipalign -P 16` and ELF `p_align` verification).
-4. Confirm no API key, keystore, APK, log, or `archive/` content is staged.
-5. Commit and push to `main` (or open a pull request).
-6. Verify the GitHub commit reflects the change.
+1. 在分支上完成修改。
+2. 本地构建（`./gradlew :app:assembleGlobalDebug`）。
+3. 运行 16 KB 检查（`zipalign -P 16` 和 ELF `p_align` 验证）。
+4. 确认暂存区没有 API Key、keystore、APK、日志或 `archive/` 内容。
+5. 提交并 push 到 `main`，或发起 Pull Request。
+6. 确认 GitHub 上的提交已包含本次改动。
 
-If you maintain a separate private tree, copy only the source changes into the sanitized public snapshot; never publish private history, credentials, signing material, or build artifacts. Do not rewrite already published history; add new commits instead.
+如果同时在私有开发树中工作，只把源码变更复制到净化后的公开快照；不要发布私有历史、凭据、签名材料或构建产物。不要改写已经公开的历史，用新 commit 追加。
 
-There is currently no GitHub Actions workflow in this repository, so the build and 16 KB verification are manual.
+本仓库目前没有 GitHub Actions 工作流，构建和 16 KB 验证都需要手动执行。
 
-## Status
+## 当前状态
 
-- Base: LocationSpoofer `3.0.91` (versionCode `30091`)
-- Flavor: **global** only
-- ABI: **arm64-v8a** only
-- Minimum Android: API 26 (Android 8.0)
-- Target SDK: 37
-- Build verified with JDK 21, Android SDK 37, NDK r28c, CMake 3.31.6
-- 16 KB verification: all six arm64 native libraries have `PT_LOAD p_align = 0x4000`
-- APK ZIP alignment: `zipalign -P 16` passes
-- Signing in this repository: **debug signing only** by default
+- 基线：LocationSpoofer `3.0.91`（versionCode `30091`）
+- 构建变体：仅 **global**
+- ABI：仅 **arm64-v8a**
+- 最低 Android：API 26（Android 8.0）
+- targetSdk：37
+- 已验证构建环境：JDK 21、Android SDK 37、NDK r28c、CMake 3.31.6
+- 16 KB 验证：6 个 arm64 native 库均为 `PT_LOAD p_align = 0x4000`
+- APK ZIP 对齐：`zipalign -P 16` 通过
+- 签名：默认仅使用 **debug 签名**
 
-## Download
+## 下载
 
-See the [Releases page](https://github.com/tf-pogo/LocationSpoofer-Global-16KB/releases).
+见 [Releases 页面](https://github.com/tf-pogo/LocationSpoofer-Global-16KB/releases)。
 
-The latest release is [`v3.0.91-16kb-r2`](https://github.com/tf-pogo/LocationSpoofer-Global-16KB/releases/tag/v3.0.91-16kb-r2), containing:
+最新版本是 [`v3.0.91-16kb-r2`](https://github.com/tf-pogo/LocationSpoofer-Global-16KB/releases/tag/v3.0.91-16kb-r2)，包含：
 
 - `LocationSpoofer-3.0.91-globalDebug-arm64-v8a.apk`
-- Debug-signed, for testing only
-- Size: 73,814,429 bytes
-- SHA-256: `C67CB5F8831AF4C874AF75FD1E35EF43DA29595011930F4A96567EC8F4AA5C52`
+- Debug 签名，仅供测试
+- 大小：73,814,429 字节
+- SHA-256：`C67CB5F8831AF4C874AF75FD1E35EF43DA29595011930F4A96567EC8F4AA5C52`
 
-This build also updates the in-app Info page: it links to the maintainer's GitHub (`github.com/tf-pogo`) and contact email (`zzhe0220@gmail.com`).
+这个版本也更新了 App 信息页：现在显示维护者 GitHub（`github.com/tf-pogo`）和联系邮箱（`zzhe0220@gmail.com`）。
 
-Read the release notes and the install/rollback section below before installing.
+安装前请阅读 Release 说明和下面的安装/回滚部分。
 
-## What changed from 3.0.91
+## 相对 3.0.91 的改动
 
-- Removed the Baidu Map/Location/Search SDKs
-- Replaced separate AMap `3dmap` + `search` artifacts with the combined `3dmap-location-search` package
-- Removed the in-app updater UI, startup update check, update dialog, and update screen entry point
-- Replaced hardcoded AMap/Baidu API keys with placeholders
-- Kept the existing LSPosed hooks, global scope, location/route logic, and sensor simulation code
+- 移除百度地图/定位/搜索 SDK
+- 把分离的高德 `3dmap` + `search` 依赖替换为 `3dmap-location-search` 合并包
+- 移除 App 内更新入口、启动更新检查、更新弹窗和更新页面入口
+- 移除硬编码的高德/百度 API Key，改为占位符
+- 保留原有 LSPosed Hook、全局作用域、定位/路线逻辑和传感器模拟代码
 
-The removal of Baidu also removes the old 4 KB-aligned libraries (`libBaiduMapSDK_*`, `liblocSDK8b`, `libtiny_magic`, and the `libc++_shared` bundled by Baidu).
+移除百度后，也一并移除了旧的 4 KB 对齐库：`libBaiduMapSDK_*`、`liblocSDK8b`、`libtiny_magic`，以及百度带入的 `libc++_shared`。
 
-## Requirements
+## 环境要求
 
-### Device
+### 设备
 
-- arm64 Android device
-- Root via KernelSU, APatch, or Magisk
-- LSPosed (or a compatible libxposed implementation)
-- Ability to recover from a bootloop (safe mode / recovery / ADB)
+- arm64 Android 设备
+- 已通过 KernelSU、APatch 或 Magisk 获取 Root
+- 已安装 LSPosed（或兼容的 libxposed 实现）
+- 具备 bootloop 回滚能力（安全模式 / Recovery / ADB）
 
-### Build host
+### 构建主机
 
 - JDK **21**
 - Android SDK Platform **37**
-- Android SDK Build-Tools **36.0.0** or newer
-- Android NDK **28.2.13676358** (r28c) or newer
+- Android SDK Build-Tools **36.0.0** 或更新
+- Android NDK **28.2.13676358**（r28c）或更新
 - CMake **3.31.6**
-- Gradle wrapper **9.6.1** (included)
+- Gradle wrapper **9.6.1**（已包含）
 
-## Build
+## 构建
 
 ```bash
 export JAVA_HOME=/path/to/jdk-21
@@ -101,7 +101,7 @@ export ANDROID_SDK_ROOT="$ANDROID_HOME"
 ./gradlew :app:assembleGlobalDebug
 ```
 
-On Windows:
+Windows：
 
 ```powershell
 $env:JAVA_HOME = 'C:\path\to\jdk-21'
@@ -111,55 +111,55 @@ $env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
 .\gradlew.bat :app:assembleGlobalDebug
 ```
 
-Output:
+产物路径：
 
 ```text
 app/build/outputs/apk/global/debug/LocationSpoofer-<version>-globalDebug-arm64-v8a.apk
 ```
 
-The build is debug-signed unless you provide your own release keystore through `keystore.properties` or the environment variables documented in `app/build.gradle.kts`.
+默认使用 debug 签名；如果要使用自己的 release keystore，可通过 `keystore.properties` 或 `app/build.gradle.kts` 中说明的环境变量提供。
 
-## AMap API key
+## 高德 API Key
 
-The manifest contains the placeholder `YOUR_AMAP_API_KEY`. It is intentionally not a working key.
+Manifest 中的 Key 是占位符 `YOUR_AMAP_API_KEY`，不是可用 Key。
 
-To use AMap map/search:
+要使用高德地图/搜索：
 
-1. Create an Android key at <https://console.amap.com/dev/key/app>.
-2. Bind it to package name `com.vincenthzr.locationspoofer`.
-3. Bind the SHA-1 of the certificate used to sign your build. For the default debug keystore you can print it with:
+1. 在 <https://console.amap.com/dev/key/app> 创建 Android Key。
+2. 绑定包名 `com.vincenthzr.locationspoofer`。
+3. 绑定你用于签名的证书 SHA-1。默认 debug keystore 可以用以下命令查看：
 
    ```bash
    keytool -list -v -keystore ~/.android/debug.keystore \
      -alias androiddebugkey -storepass android -keypass android
    ```
 
-4. Enter the key in the app under **Settings → Map Engine → AMap API Key**.
-5. Force-stop and reopen the app.
+4. 在 App 内进入 **设置 → 地图引擎 → 高德地图 API Key**，填入 Key。
+5. 强制停止 App 后重新打开。
 
-Without a valid key, AMap map tiles or POI search may not work. Do not commit your personal key.
+没有有效 Key 时，高德地图瓦片或 POI 搜索可能不可用。请不要把自己的 Key 提交到仓库。
 
-## Install
+## 安装
 
-1. Back up anything you need. Installing over a differently signed build requires uninstalling it.
-2. Uninstall any existing LocationSpoofer build with a different signature.
-3. Install the debug APK:
+1. 先备份需要的数据。覆盖安装不同签名的版本必须先卸载。
+2. 卸载已有的、签名不同的 LocationSpoofer。
+3. 安装 debug APK：
 
    ```bash
    adb install app/build/outputs/apk/global/debug/LocationSpoofer-*-globalDebug-arm64-v8a.apk
    ```
 
-4. Open LSPosed, enable **LocationSpoofer**, and select the global scope: **System Framework**, **Phone**, **Bluetooth**.
-5. Reboot.
-6. Open the app, grant Root and the requested permissions, then configure a location.
+4. 打开 LSPosed，启用 **LocationSpoofer**，作用域选择 **系统框架、电话、蓝牙**。
+5. 重启手机。
+6. 打开 App，授予 Root 和所需权限，然后配置位置。
 
-The global mode hooks system processes. Make sure you have a rollback plan before enabling it.
+Global 模式会 Hook 系统进程。启用前请确保准备好回滚方案。
 
-## 16 KB verification
+## 16 KB 验证
 
-The verified build contains only these arm64 native libraries:
+已验证构建只包含以下 arm64 native 库：
 
-| Library                        | `p_align` |
+| 库                             | `p_align` |
 | ------------------------------ | --------- |
 | `libAMapSDK_MAP_v11_3_100.so`  | `0x4000`  |
 | `libapssdk.so`                 | `0x4000`  |
@@ -168,63 +168,49 @@ The verified build contains only these arm64 native libraries:
 | `libshadowhook_nothing.so`     | `0x4000`  |
 | `libandroidx.graphics.path.so` | `0x4000`  |
 
-Check an APK with:
+检查 APK：
 
 ```bash
 zipalign -c -P 16 -v 4 your.apk
 ```
 
-`libstep_global.so` is built from this repository. The other libraries come from Gradle dependencies; check them again after changing dependency versions.
+`libstep_global.so` 由本仓库构建；其他库来自 Gradle 依赖。修改依赖版本后需要重新检查。
 
-## Limitations
+## 限制
 
-- Global flavor only; the `scoped` flavor is not part of this port.
-- arm64-v8a only.
-- Baidu map rendering and Baidu POI search were removed.
-- The in-app update checker was removed.
-- The release APK is debug-signed and intended for testing only; do not present it as an official or stable build.
-- No guarantee against third-party detection or anti-cheat systems.
-- No warranty; use at your own risk.
+- 仅提供 global 变体；不包含 `scoped` 变体。
+- 仅支持 arm64-v8a。
+- 已移除百度地图渲染和百度 POI 搜索。
+- 已移除 App 内更新检查。
+- Release APK 为 debug 签名，仅供测试，不要当作官方或稳定版发布。
+- 不保证能绕过第三方检测或反作弊系统。
+- 不提供任何担保，使用风险自负。
 
-## Contact and takedown
+## 联系方式与侵权处理
 
-Maintainer contact: **zzhe0220@gmail.com**
+维护者邮箱：**zzhe0220@gmail.com**
 
-GitHub: <https://github.com/tf-pogo>
+GitHub：<https://github.com/tf-pogo>
 
-The app's Info page contains the same two links: `github.com/tf-pogo` and `mailto:zzhe0220@gmail.com`.
+App 信息页也显示同样的两个入口：`github.com/tf-pogo` 和 `mailto:zzhe0220@gmail.com`。
 
-If you believe this repository, a release, or any included material infringes your rights, please email the address above with:
+如认为本仓库、某个 Release 或其中内容侵犯了你的权益，请发送邮件至上述地址，并提供：
 
-- the repository or release URL
-- the specific material concerned
-- a short explanation of your rights and the requested action
+- 仓库或 Release 的具体链接
+- 涉及的具体内容
+- 你的权利说明和希望采取的处理方式
 
-I will review the request and remove the relevant content promptly where appropriate.
+核实后会尽快删除相关侵权内容。
 
-中文：如认为本项目或 Release 侵犯了你的权益，请发送邮件至 **zzhe0220@gmail.com**，附上具体链接、涉及内容及权利说明；核实后会尽快删除相关侵权内容。
+## 许可证
 
-## License
+本项目采用 **GNU General Public License v3.0**。见 [LICENSE](LICENSE) 和 [NOTICE.md](NOTICE.md)。
 
-This project is licensed under the **GNU General Public License v3.0**. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+原项目和本移植版都是自由软件；再分发和修改必须遵守 GPL-3.0，包括保留版权与许可证声明，并提供对应源码。
 
-The original project and this port are free software; redistribution and modification must comply with GPL-3.0, including preserving copyright and license notices and providing the corresponding source.
+## 致谢
 
-## Credits
-
-- LocationSpoofer upstream lineage: HuangZhuoRui and contributors
-- 3.0.91 baseline: SuseOAA and contributors
-- 16 KB global port: tf-pogo contributors
-- AMap SDK, LSPosed API, AndroidX, shadowhook, and other dependencies belong to their respective owners
-
-## 中文说明
-
-这是 LocationSpoofer `3.0.91` 的社区 16 KB 兼容移植版，仅包含 **global / arm64** 构建：
-
-- 已移除百度 SDK，改用高德 `3dmap-location-search` 合并包
-- 已移除 App 内版本更新入口和启动更新检查
-- 已移除硬编码的高德/百度 Key，需要自行申请高德 Key 并在设置中填写
-- 已验证 6 个 arm64 `.so` 全部按 16 KB 对齐
-- 默认 debug 签名，只适合自用测试
-
-使用前请确认已 Root、已安装 LSPosed，并准备好 bootloop 回滚方案。许可证为 GPL-3.0。
+- LocationSpoofer 上游血统：HuangZhuoRui 及贡献者
+- 3.0.91 基线：SuseOAA 及贡献者
+- 16 KB 全局移植：tf-pogo 贡献者
+- 高德 SDK、LSPosed API、AndroidX、shadowhook 等依赖归各自所有者
