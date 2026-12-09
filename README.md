@@ -179,7 +179,7 @@ zipalign -c -P 16 -v 4 your.apk
 - arm64-v8a only.
 - Baidu map rendering and Baidu POI search were removed.
 - The in-app update checker was removed.
-- Debug signing is for testing, not for redistribution.
+- The release APK is debug-signed and intended for testing only; do not present it as an official or stable build.
 - No guarantee against third-party detection or anti-cheat systems.
 - No warranty; use at your own risk.
 
