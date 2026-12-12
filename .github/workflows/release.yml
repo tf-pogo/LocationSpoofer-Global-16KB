@@ -191,7 +191,7 @@ jobs:
           PREV_TAG=$(git tag --sort=-creatordate | grep -vx "$TAG" | head -n 1 || true)
 
           {
-            echo "## LocationSpoofer Global 16 KB (${TAG})"
+            echo "## Location Spoofer MD3 (${TAG})"
             echo ""
             if [ "$BUILD_TYPE" = "release" ]; then
               echo "> 本版本使用独立 Release 密钥签名，由 GitHub Actions 自动构建并通过 16 KB 页面对齐检查。"

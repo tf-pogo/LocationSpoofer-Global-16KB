@@ -1,6 +1,6 @@
-# LocationSpoofer Global 16 KB
+# Location Spoofer MD3
 
-基于 [LocationSpoofer 3.0.91](https://github.com/HuangZhuoRui/LocationSpoofer) 的**非官方 16 KB page size 兼容全局版**，适用于已 Root、使用 LSPosed 的 arm64 Android 设备。
+基于 [LocationSpoofer 3.0.91](https://github.com/HuangZhuoRui/LocationSpoofer) 的**非官方 Material Design 3 Expressive & 16 KB page size 兼容全局版**，适用于已 Root、使用 LSPosed 的 arm64 Android 设备。
 
 本仓库只存放**源码**。APK、签名密钥、API Key 和第三方 SDK 二进制文件不提交到仓库；测试 APK 仅作为 GitHub Release 附件提供。
 
@@ -78,9 +78,9 @@
 
 ## 下载
 
-见 [Releases 页面](https://github.com/tf-pogo/LocationSpoofer-Global-16KB/releases)。
+见 [Releases 页面](https://github.com/tf-pogo/Location-Spoofer-MD3/releases)。
 
-最新版本是 [`v3.0.91-16kb-r2`](https://github.com/tf-pogo/LocationSpoofer-Global-16KB/releases/tag/v3.0.91-16kb-r2)，包含：
+最新版本是 [`v3.0.91-16kb-r2`](https://github.com/tf-pogo/Location-Spoofer-MD3/releases/tag/v3.0.91-16kb-r2)，包含：
 
 - `LocationSpoofer-3.0.91-globalDebug-arm64-v8a.apk`
 - Debug 签名，仅供测试
