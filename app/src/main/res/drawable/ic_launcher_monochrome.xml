@@ -5,25 +5,32 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Android 13+ Material You Themed Icon monochrome glyph -->
+    <!-- Android 13+ Material You Themed Icon monochrome glyph (crosshair + center dot) -->
     <group
         android:pivotX="54"
         android:pivotY="54"
         android:scaleX="0.88"
         android:scaleY="0.88">
 
+        <!-- Center bold dot (R = 7.6) -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M54,46.4 A7.6,7.6 0 1,0 54,61.6 A7.6,7.6 0 1,0 54,46.4 Z" />
+
+        <!-- Main circular ring (R = 16.0) -->
         <path
             android:fillColor="#00000000"
-            android:pathData="M54,38.5 A15.5,15.5 0 1,0 54,69.5 A15.5,15.5 0 1,0 54,38.5 Z"
-            android:strokeWidth="4.8"
+            android:pathData="M54,38.0 A16.0,16.0 0 1,0 54,70.0 A16.0,16.0 0 1,0 54,38.0 Z"
+            android:strokeWidth="4.4"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
             android:strokeColor="#FFFFFFFF" />
 
+        <!-- Four outward cardinal ticks (N / S / W / E) -->
         <path
             android:fillColor="#00000000"
-            android:pathData="M54,37.5 L54,30 M54,70.5 L54,78 M37.5,54 L30,54 M70.5,54 L78,54"
-            android:strokeWidth="4.8"
+            android:pathData="M54,37.0 L54,29.5 M54,71.0 L54,78.5 M37.0,54 L29.5,54 M71.0,54 L78.5,54"
+            android:strokeWidth="4.4"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
             android:strokeColor="#FFFFFFFF" />
