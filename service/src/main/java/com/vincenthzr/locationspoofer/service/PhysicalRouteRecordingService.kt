@@ -301,7 +301,7 @@ class PhysicalRouteRecordingService : Service(), LocationListener, KoinComponent
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+            .setSmallIcon(R.drawable.ic_stat_location_spoof)
             .setContentTitle(getString(R.string.physical_route_notification))
             .setContentText(
                 getString(

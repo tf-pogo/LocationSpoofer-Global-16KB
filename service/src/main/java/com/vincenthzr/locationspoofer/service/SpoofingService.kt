@@ -138,7 +138,7 @@ class SpoofingService : Service(), KoinComponent {
                     String.format(java.util.Locale.US, "%.6f", lng)
                 )
             )
-            .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+            .setSmallIcon(R.drawable.ic_stat_location_spoof)
             .setContentIntent(pendingIntent)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
