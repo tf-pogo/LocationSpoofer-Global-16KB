@@ -708,5 +708,5 @@ Error details: %s</string>
     <string name="bottom_bar_style_liquid_glass">Liquid Glass</string>
     <string name="bottom_bar_style_liquid_glass_desc">Original translucent liquid glass refraction, backdrop blur, and tilt highlight</string>
     <string name="bottom_bar_style_md3_expressive">MD3 Expressive</string>
-    <string name="bottom_bar_style_md3_expressive_desc">Pure Material Design 3 Expressive floating pill bar with dynamic tonal surface and spring indicator</string>
+    <string name="bottom_bar_style_md3_expressive_desc">Compact MD3 Expressive floating pill dock with drag-to-select, elastic jelly lens, and haptic feedback</string>
 </resources>
