@@ -27,7 +27,7 @@
 - [x] **仓库合规与维护信息完善**：移除 App 内更新器与硬编码 API Key，保留 GPL-3.0 与上游署名，在 App 信息页展示维护者 GitHub 与联系邮箱（`v3.0.91-16kb-r2`）
 - [x] **自动化 CI 构建与 16 KB 校验**：新增 `tools/verify_16kb.sh` 与 GitHub Actions 工作流（`.github/workflows/ci-build.yml`），在推送源码/PR 时自动编译 `globalDebug` arm64-v8a、校验 16 KB 对齐与仓库合规性，并上传测试产物
 - [x] **自动化 Release 发布流程**：新增 `.github/workflows/release.yml`，支持推送 `v*` Tag 或在 GitHub Actions 手动触发，自动完成构建、16 KB 门禁校验、生成 SHA-256 与变更日志并发布 GitHub Release
-- [x] **App 图标重构与 Android 动态取色适配**：将应用图标从旧系统占位图标切换为全新自适应矢量图标（`@mipmap/ic_launcher` / `@mipmap/ic_launcher_round`），新增独立 `<monochrome>` 单色图层全面适配 Android 13+ Material You 壁纸动态取色（Themed Icons），同步更新各分辨率 mipmap 兜底图与前台服务通知栏小图标
+- [x] **App 图标重构与 Android 动态取色适配**：在保留原版经典 GPS 十字准心图标（`ic_menu_mylocation`）造型的基础上重构为高清矢量自适应图标（`@mipmap/ic_launcher` / `@mipmap/ic_launcher_round`），同时适配 Android 12+ 壁纸动态取色（`values-v31` / `values-night-v31` 明暗双色）与 Android 13+ Material You 桌面单色主题图标（`<monochrome>`），并同步更新全分辨率兜底图与通知栏小图标
 - [x] **修复双指拖动选点误触发地图缩小**：新增多指触控隔离层（`MapTouchGuardLayout` / `MapOverlayTouchBlocker`），在拖拽地图未松手的同时点击「添加起点 / 添加第 N 个点」等悬浮控件时，自动过滤落入悬浮控件区域的触点，避免底层高德/Google/开放地图误判为双指单击或双指捏合缩小，同时完整保留地图空白区域的正常双指缩放；同步优化开放地图 `TileMapCanvasView` 捏合切回单指拖动时的防跳动与死区处理
 
 ### 下一阶段目标
