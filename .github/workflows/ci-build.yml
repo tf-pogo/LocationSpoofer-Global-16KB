@@ -55,7 +55,7 @@ jobs:
           echo "OK: Repository hygiene check passed."
 
       - name: Setup JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '21'
@@ -70,7 +70,7 @@ jobs:
           fi
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
           SDK_LIST="$("$SDKMANAGER" --list 2>/dev/null || true)"
-          if printf '%s\n' "$SDK_LIST" | grep -q 'platforms;android-37\.0'; then
+          if [[ "$SDK_LIST" == *"platforms;android-37.0"* ]]; then
             PLATFORM_PKG="platforms;android-37.0"
           else
             PLATFORM_PKG="platforms;android-37"
