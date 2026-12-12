@@ -134,72 +134,74 @@ fun InfoTab(
     }
 
     val scheme = MaterialTheme.colorScheme
+    val badgeBg = scheme.secondaryContainer
+    val badgeFg = scheme.onSecondaryContainer
     val entries = listOf(
         SettingsEntrySpec(
             icon = Icons.Rounded.BlurOn,
-            containerColor = scheme.primaryContainer,
-            contentColor = scheme.onPrimaryContainer,
+            containerColor = badgeBg,
+            contentColor = badgeFg,
             title = stringResource(R.string.bottom_bar_style_title),
             previewChip = currentBottomBarStyleLabel,
             onClick = { showBottomBarStyleDialog = true }
         ),
         SettingsEntrySpec(
             icon = Icons.Rounded.Language,
-            containerColor = scheme.secondaryContainer,
-            contentColor = scheme.onSecondaryContainer,
+            containerColor = badgeBg,
+            contentColor = badgeFg,
             title = stringResource(R.string.select_language),
             previewChip = currentLangName,
             onClick = onNavigateToLanguage
         ),
         SettingsEntrySpec(
             icon = Icons.Rounded.Map,
-            containerColor = scheme.tertiaryContainer,
-            contentColor = scheme.onTertiaryContainer,
+            containerColor = badgeBg,
+            contentColor = badgeFg,
             title = stringResource(R.string.map_config),
             previewChip = currentEngineName,
             onClick = onNavigateToMapEngine
         ),
         SettingsEntrySpec(
             icon = Icons.AutoMirrored.Rounded.DirectionsWalk,
-            containerColor = scheme.primaryContainer,
-            contentColor = scheme.onPrimaryContainer,
+            containerColor = badgeBg,
+            contentColor = badgeFg,
             title = stringResource(R.string.motion_realism_title),
             previewChip = currentRealismLevelName,
             onClick = onNavigateToMotionRealism
         ),
         SettingsEntrySpec(
             icon = Icons.Rounded.Security,
-            containerColor = scheme.tertiaryContainer,
-            contentColor = scheme.onTertiaryContainer,
+            containerColor = badgeBg,
+            contentColor = badgeFg,
             title = stringResource(R.string.env_and_signature),
             onClick = onNavigateToSignatureAuth
         ),
         SettingsEntrySpec(
             icon = Icons.Rounded.Shield,
-            containerColor = scheme.primaryContainer,
-            contentColor = scheme.onPrimaryContainer,
+            containerColor = badgeBg,
+            contentColor = badgeFg,
             title = stringResource(R.string.root_solution_title),
             onClick = onNavigateToRootDiagnostics
         ),
         SettingsEntrySpec(
             icon = Icons.Rounded.Devices,
-            containerColor = scheme.secondaryContainer,
-            contentColor = scheme.onSecondaryContainer,
+            containerColor = badgeBg,
+            contentColor = badgeFg,
             title = stringResource(R.string.system_adaptation_title),
             previewChip = adaptationStatusChip,
             onClick = onNavigateToVendorScheme
         ),
         SettingsEntrySpec(
             icon = Icons.Rounded.BatteryChargingFull,
-            containerColor = scheme.tertiaryContainer,
-            contentColor = scheme.onTertiaryContainer,
+            containerColor = badgeBg,
+            contentColor = badgeFg,
             title = stringResource(R.string.background_keep_alive_title),
             onClick = onNavigateToBackgroundKeepAlive
         ),
         SettingsEntrySpec(
             icon = Icons.Rounded.VpnKey,
-            containerColor = scheme.secondaryContainer,
-            contentColor = scheme.onSecondaryContainer,
+            containerColor = badgeBg,
+            contentColor = badgeFg,
             title = stringResource(R.string.env_datasource_tokens_title),
             onClick = onNavigateToEnvTokens
         )

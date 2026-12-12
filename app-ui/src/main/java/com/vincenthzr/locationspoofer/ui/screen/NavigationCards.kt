@@ -108,8 +108,8 @@ private fun ExpressiveFeatureRowCard(
 fun AppCoordinateConfigCard(@Suppress("UNUSED_PARAMETER") isDark: Boolean, onClick: () -> Unit) {
     ExpressiveFeatureRowCard(
         icon = Icons.Rounded.Extension,
-        badgeContainer = MaterialTheme.colorScheme.primaryContainer,
-        badgeContent = MaterialTheme.colorScheme.onPrimaryContainer,
+        badgeContainer = MaterialTheme.colorScheme.secondaryContainer,
+        badgeContent = MaterialTheme.colorScheme.onSecondaryContainer,
         title = stringResource(R.string.config_app_coordinate),
         subtitle = stringResource(R.string.config_app_coordinate_desc),
         onClick = onClick
@@ -131,8 +131,8 @@ fun SystemHookAppsConfigCard(
     }
     ExpressiveFeatureRowCard(
         icon = Icons.Rounded.Shield,
-        badgeContainer = MaterialTheme.colorScheme.tertiaryContainer,
-        badgeContent = MaterialTheme.colorScheme.onTertiaryContainer,
+        badgeContainer = MaterialTheme.colorScheme.secondaryContainer,
+        badgeContent = MaterialTheme.colorScheme.onSecondaryContainer,
         title = stringResource(R.string.system_hook_apps_title),
         subtitle = statusDesc,
         subtitleColor = if (uiState.isSystemHookGlobalMode) {
@@ -173,8 +173,8 @@ fun ScannerMapCard(
 fun ManageDataCard(@Suppress("UNUSED_PARAMETER") isDark: Boolean, onClick: () -> Unit) {
     ExpressiveFeatureRowCard(
         icon = Icons.Rounded.FolderShared,
-        badgeContainer = MaterialTheme.colorScheme.tertiaryContainer,
-        badgeContent = MaterialTheme.colorScheme.onTertiaryContainer,
+        badgeContainer = MaterialTheme.colorScheme.secondaryContainer,
+        badgeContent = MaterialTheme.colorScheme.onSecondaryContainer,
         title = stringResource(R.string.title_manage_data),
         subtitle = stringResource(R.string.manage_collected_data_desc),
         onClick = onClick
@@ -199,8 +199,8 @@ fun ImportExportDataCard(
         ) {
             ExpressiveIconBadge(
                 icon = Icons.Rounded.ImportExport,
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 size = 42.dp,
                 iconSize = 21.dp,
                 shape = RoundedCornerShape(14.dp)
