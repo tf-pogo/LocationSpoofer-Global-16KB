@@ -61,6 +61,7 @@ import com.vincenthzr.locationspoofer.data.model.AppState
 import com.vincenthzr.locationspoofer.data.model.SearchMode
 import com.vincenthzr.locationspoofer.ui.components.AppMapController
 import com.vincenthzr.locationspoofer.ui.components.LocalEnvironmentDataDialog
+import com.vincenthzr.locationspoofer.ui.components.map.excludeFromMapTouch
 import com.vincenthzr.locationspoofer.ui.screen.*
 import com.vincenthzr.locationspoofer.ui.screen.spoofing.SpoofingIntent
 import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
@@ -272,7 +273,8 @@ fun LocationTab(
                 Column(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
-                        .padding(end = 16.dp, bottom = fabBottomPadding),
+                        .padding(end = 16.dp, bottom = fabBottomPadding)
+                        .excludeFromMapTouch("location_right_controls"),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     horizontalAlignment = Alignment.End
                 ) {
@@ -305,7 +307,9 @@ fun LocationTab(
                 }
 
                 LocationControlPanel(
-                    modifier = Modifier.align(Alignment.BottomCenter),
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .excludeFromMapTouch("location_bottom_panel"),
                     uiState = uiState,
                     isDark = isDark,
                     panelState = panelState,

@@ -274,15 +274,25 @@ fun OpenMapViewContainer(
         }
     }
 
+    val touchBlocker = LocalMapOverlayTouchBlocker.current
+
     androidx.compose.foundation.layout.Box(modifier = modifier) {
         AndroidView(
-            factory = {
-                mapView.apply {
-                    val controller = OpenMapControllerImpl(this, context)
-                    controller.setDarkMode(isDark, context)
-                    onControllerCreated(controller)
-                    onMapReady(controller)
-                }
+            factory = { ctx ->
+                val container = MapTouchGuardLayout(ctx, touchBlocker)
+                (mapView.parent as? android.view.ViewGroup)?.removeView(mapView)
+                container.addView(
+                    mapView,
+                    android.view.ViewGroup.LayoutParams(
+                        android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                        android.view.ViewGroup.LayoutParams.MATCH_PARENT
+                    )
+                )
+                val controller = OpenMapControllerImpl(mapView, context)
+                controller.setDarkMode(isDark, context)
+                onControllerCreated(controller)
+                onMapReady(controller)
+                container
             },
             modifier = Modifier.fillMaxSize()
         )

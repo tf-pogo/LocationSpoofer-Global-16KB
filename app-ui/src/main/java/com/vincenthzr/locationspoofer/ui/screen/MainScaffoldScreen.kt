@@ -28,6 +28,9 @@ import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.data.model.AppState
 import com.vincenthzr.locationspoofer.ui.components.AppMapController
 import com.vincenthzr.locationspoofer.ui.components.AppMapView
+import com.vincenthzr.locationspoofer.ui.components.map.LocalMapOverlayTouchBlocker
+import com.vincenthzr.locationspoofer.ui.components.map.MapOverlayTouchBlocker
+import com.vincenthzr.locationspoofer.ui.components.map.excludeFromMapTouch
 import com.vincenthzr.locationspoofer.ui.liquid.AndroidFloatingBottomBar
 import com.vincenthzr.locationspoofer.ui.liquid.FloatingBottomBarItem
 import com.vincenthzr.locationspoofer.ui.screen.spoofing.SpoofingIntent
@@ -85,6 +88,7 @@ fun MainScaffoldScreen(
     val isDark = isSystemInDarkTheme()
 
     val backdrop = rememberLayerBackdrop()
+    val mapOverlayTouchBlocker = remember { MapOverlayTouchBlocker() }
 
     LaunchedEffect(currentSubScreen) {
         if (currentSubScreen != MainSubScreen.None) {
@@ -108,6 +112,7 @@ fun MainScaffoldScreen(
         selectedTab = index.coerceIn(0, pageCount - 1)
     }
 
+    CompositionLocalProvider(LocalMapOverlayTouchBlocker provides mapOverlayTouchBlocker) {
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
@@ -121,7 +126,8 @@ fun MainScaffoldScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .navigationBarsPadding()
-                            .padding(bottom = 14.dp),
+                            .padding(bottom = 14.dp)
+                            .excludeFromMapTouch("main_bottom_bar"),
                         contentAlignment = Alignment.BottomCenter
                     ) {
                         AndroidFloatingBottomBar(
@@ -411,5 +417,6 @@ fun MainScaffoldScreen(
                 }
             }
         }
+    }
     }
 }

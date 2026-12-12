@@ -253,17 +253,26 @@ fun AMapViewContainer(
         }
     }
 
+    val touchBlocker = LocalMapOverlayTouchBlocker.current
+
     AndroidView(
-        factory = {
-            amapView.apply {
-                setOnTouchListener { v, _ -> v.parent?.requestDisallowInterceptTouchEvent(true); false }
-                map.setOnMapLoadedListener {
-                    val controller = AMapControllerImpl(map, context)
-                    onControllerCreated(controller)
-                    controller.setDarkMode(isDark, context)
-                    onMapReady(controller)
-                }
+        factory = { ctx ->
+            val container = MapTouchGuardLayout(ctx, touchBlocker)
+            (amapView.parent as? android.view.ViewGroup)?.removeView(amapView)
+            container.addView(
+                amapView,
+                android.view.ViewGroup.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT
+                )
+            )
+            amapView.map.setOnMapLoadedListener {
+                val controller = AMapControllerImpl(amapView.map, context)
+                onControllerCreated(controller)
+                controller.setDarkMode(isDark, context)
+                onMapReady(controller)
             }
+            container
         },
         modifier = modifier
     )

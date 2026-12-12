@@ -300,6 +300,7 @@ class TileMapCanvasView(context: Context) : View(context) {
     private var lastTouchDownX = 0f
     private var lastTouchDownY = 0f
     private var isPinching = false
+    private var pinchActive = false
     private var pinchStartDist = 0f
     private var pinchStartZoom = 0.0
     private var pinchFocusX = 0f
@@ -309,23 +310,52 @@ class TileMapCanvasView(context: Context) : View(context) {
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (event.pointerCount >= 2) {
             isPinching = true
-            gestureDetector.onTouchEvent(event)
             when (event.actionMasked) {
-                MotionEvent.ACTION_POINTER_DOWN, MotionEvent.ACTION_MOVE -> {
+                MotionEvent.ACTION_POINTER_DOWN -> {
+                    val d = distance(event)
+                    pinchStartDist = d
+                    pinchStartZoom = zoom
+                    pinchFocusX = (event.getX(0) + event.getX(1)) / 2f
+                    pinchFocusY = (event.getY(0) + event.getY(1)) / 2f
+                    pinchActive = false
+                }
+                MotionEvent.ACTION_MOVE -> {
                     val d = distance(event)
                     if (pinchStartDist == 0f) {
                         pinchStartDist = d
                         pinchStartZoom = zoom
                         pinchFocusX = (event.getX(0) + event.getX(1)) / 2f
                         pinchFocusY = (event.getY(0) + event.getY(1)) / 2f
+                        pinchActive = false
                     } else if (d > 0f) {
-                        val scale = d / pinchStartDist
-                        val newZoom = (pinchStartZoom + log2(scale.toDouble())).coerceIn(MIN_ZOOM, MAX_ZOOM)
-                        zoomAnchor(pinchFocusX, pinchFocusY, newZoom)
+                        if (!pinchActive && abs(d - pinchStartDist) >= 12f) {
+                            pinchActive = true
+                            pinchStartDist = d
+                            pinchStartZoom = zoom
+                            pinchFocusX = (event.getX(0) + event.getX(1)) / 2f
+                            pinchFocusY = (event.getY(0) + event.getY(1)) / 2f
+                        }
+                        if (pinchActive) {
+                            val scale = d / pinchStartDist
+                            val newZoom = (pinchStartZoom + log2(scale.toDouble())).coerceIn(MIN_ZOOM, MAX_ZOOM)
+                            zoomAnchor(pinchFocusX, pinchFocusY, newZoom)
+                        }
                     }
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> {
+                MotionEvent.ACTION_POINTER_UP -> {
+                    if (event.pointerCount == 2) {
+                        val remainIdx = if (event.actionIndex == 0) 1 else 0
+                        lastTouchDownX = event.getX(remainIdx)
+                        lastTouchDownY = event.getY(remainIdx)
+                    }
                     isPinching = false
+                    pinchActive = false
+                    pinchStartDist = 0f
+                    notifyMove()
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    isPinching = false
+                    pinchActive = false
                     pinchStartDist = 0f
                     notifyMove()
                 }
@@ -333,9 +363,16 @@ class TileMapCanvasView(context: Context) : View(context) {
             return true
         }
         if (isPinching) {
-            // 从双指回到单指，重置避免跳跃
-            if (event.actionMasked == MotionEvent.ACTION_UP) {
+            // 从双指回到单指，重新锚定剩余手指坐标避免跳跃
+            if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) {
                 isPinching = false
+                pinchActive = false
+                pinchStartDist = 0f
+            } else {
+                lastTouchDownX = event.x
+                lastTouchDownY = event.y
+                isPinching = false
+                pinchActive = false
                 pinchStartDist = 0f
             }
             return true

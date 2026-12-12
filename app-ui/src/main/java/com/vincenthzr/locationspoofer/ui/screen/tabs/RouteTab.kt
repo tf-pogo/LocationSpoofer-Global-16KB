@@ -47,6 +47,7 @@ import com.vincenthzr.locationspoofer.ui.components.AppMapController
 import com.vincenthzr.locationspoofer.ui.components.AppMapMarker
 import com.vincenthzr.locationspoofer.ui.components.MapTypeDialog
 import com.vincenthzr.locationspoofer.ui.components.MarkerType
+import com.vincenthzr.locationspoofer.ui.components.map.excludeFromMapTouch
 import com.vincenthzr.locationspoofer.ui.screen.AppPoiItem
 import com.vincenthzr.locationspoofer.ui.screen.HomeSearchBar
 import com.vincenthzr.locationspoofer.ui.screen.performPoiSearch
@@ -363,6 +364,7 @@ fun RouteTab(
                             .align(Alignment.TopCenter)
                             .statusBarsPadding()
                             .padding(top = 12.dp)
+                            .excludeFromMapTouch("route_top_bar")
                             .animateContentSize(),
                         shape = RoundedCornerShape(20.dp),
                         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
@@ -440,6 +442,7 @@ fun RouteTab(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(end = 16.dp, bottom = animatedBottomPadding)
+                        .excludeFromMapTouch("route_right_controls")
                 ) {
                     Column(
                         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -469,6 +472,7 @@ fun RouteTab(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .padding(bottom = bottomBarHeight + 6.dp, start = 14.dp, end = 14.dp)
+                        .excludeFromMapTouch("route_bottom_panel")
                         .onGloballyPositioned { coordinates ->
                             bottomActionHeightPx = coordinates.size.height
                         },

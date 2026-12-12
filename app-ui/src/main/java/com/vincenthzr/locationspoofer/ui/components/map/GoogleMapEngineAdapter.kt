@@ -288,17 +288,26 @@ fun GoogleMapViewContainer(
         }
     }
 
+    val touchBlocker = LocalMapOverlayTouchBlocker.current
+
     AndroidView(
-        factory = {
-            gmapView.apply {
-                setOnTouchListener { v, _ -> v.parent?.requestDisallowInterceptTouchEvent(true); false }
-                getMapAsync { map ->
-                    val controller = GMapControllerImpl(map, context)
-                    onControllerCreated(controller)
-                    controller.setDarkMode(isDark, context)
-                    onMapReady(controller)
-                }
+        factory = { ctx ->
+            val container = MapTouchGuardLayout(ctx, touchBlocker)
+            (gmapView.parent as? android.view.ViewGroup)?.removeView(gmapView)
+            container.addView(
+                gmapView,
+                android.view.ViewGroup.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT
+                )
+            )
+            gmapView.getMapAsync { map ->
+                val controller = GMapControllerImpl(map, context)
+                onControllerCreated(controller)
+                controller.setDarkMode(isDark, context)
+                onMapReady(controller)
             }
+            container
         },
         modifier = modifier
     )
