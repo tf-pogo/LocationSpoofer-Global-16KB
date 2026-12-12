@@ -29,7 +29,7 @@
 - [x] **自动化 Release 发布流程**：新增 `.github/workflows/release.yml`，支持推送 `v*` Tag 或在 GitHub Actions 手动触发，自动完成构建、16 KB 门禁校验、生成 SHA-256 与变更日志并发布 GitHub Release
 - [x] **App 图标重构与 Android 动态取色适配**：在保留原版经典 GPS 十字准心图标（`ic_menu_mylocation`）造型的基础上重构为高清矢量自适应图标（`@mipmap/ic_launcher` / `@mipmap/ic_launcher_round`），同时适配 Android 12+ 壁纸动态取色（`values-v31` / `values-night-v31` 明暗双色）与 Android 13+ Material You 桌面单色主题图标（`<monochrome>`），并同步更新全分辨率兜底图与通知栏小图标
 - [x] **修复双指拖动选点误触发地图缩小**：新增多指触控隔离层（`MapTouchGuardLayout` / `MapOverlayTouchBlocker`），在拖拽地图未松手的同时点击「添加起点 / 添加第 N 个点」等悬浮控件时，自动过滤落入悬浮控件区域的触点，避免底层高德/Google/开放地图误判为双指单击或双指捏合缩小，同时完整保留地图空白区域的正常双指缩放；同步优化开放地图 `TileMapCanvasView` 捏合切回单指拖动时的防跳动与死区处理
-- [x] **全应用 Material Design 3 Expressive UI 重构与可选悬浮底栏样式**：全量切换至 Material Design 3 Expressive 主题体系（Android 12+ Monet 动态取色、Expressive 圆角与排版层级、分段设置卡片组、全胶囊主按钮与色调悬浮控件），全面迁移原有 `MiuixCard` 至 `ExpressiveCard`；在「信息 → 悬浮底栏样式」中支持实时切换**原版液态玻璃悬浮底栏**与参考 FlClash（`prism_ui` `NavigationDock`）设计的**纯 MD3 Expressive 弹性悬浮胶囊底栏**（支持横向拖滑、按下微胀抬升、果冻滑块形变、越界橡皮筋回弹、轻扫预测与触觉反馈）
+- [x] **全应用 Material Design 3 Expressive UI 重构与可选悬浮底栏样式**：全量切换至 Material Design 3 Expressive 主题体系（Android 12+ Monet 动态取色、Expressive 圆角与排版层级、分段设置卡片组、全胶囊主按钮、统一深色图标徽章与色调悬浮控件），全面迁移原有 `MiuixCard` 至 `ExpressiveCard`；在「信息 → 悬浮底栏样式」中支持实时切换**原版液态玻璃悬浮底栏**与参考 FlClash（`prism_ui` `NavigationDock`）设计的**纯 MD3 Expressive 弹性悬浮胶囊底栏**（支持横向拖滑、按下微胀抬升、果冻滑块形变、越界橡皮筋回弹、轻扫预测与触觉反馈）（`v3.0.91-16kb-r3`）
 
 ### 下一阶段目标
 
@@ -80,14 +80,14 @@
 
 见 [Releases 页面](https://github.com/tf-pogo/Location-Spoofer-MD3/releases)。
 
-最新版本是 [`v3.0.91-16kb-r2`](https://github.com/tf-pogo/Location-Spoofer-MD3/releases/tag/v3.0.91-16kb-r2)，包含：
+最新版本是 [`v3.0.91-16kb-r3`](https://github.com/tf-pogo/Location-Spoofer-MD3/releases/tag/v3.0.91-16kb-r3)，包含：
 
 - `LocationSpoofer-3.0.91-globalDebug-arm64-v8a.apk`
-- Debug 签名，仅供测试
-- 大小：73,814,429 字节
-- SHA-256：`C67CB5F8831AF4C874AF75FD1E35EF43DA29595011930F4A96567EC8F4AA5C52`
+- Debug 签名，由 GitHub Actions 自动构建并通过 16 KB 页面对齐检查，仅供测试
+- 大小：72,598,080 字节
+- SHA-256：`5016F8338A0EA5C092F8081441BB7BCBCCA29355292F26BC51325D534ECEDF3F`
 
-这个版本也更新了 App 信息页：现在显示维护者 GitHub（`github.com/tf-pogo`）和联系邮箱（`zzhe0220@gmail.com`）。
+本版本包含全应用 Material Design 3 Expressive 重构、可切换的液态玻璃 / FlClash 风格 MD3 弹性悬浮底栏、保留原版 GPS 十字准心与中心圆点的动态取色自适应图标、多指拖拽选点误触发缩小修复，以及 GitHub Actions 自动化构建与发版流程。
 
 安装前请阅读 Release 说明和下面的安装/回滚部分。
 
