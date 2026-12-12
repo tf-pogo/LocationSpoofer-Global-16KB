@@ -1,0 +1,116 @@
+name: CI Build (Global arm64 16KB)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'app/**'
+      - 'app-ui/**'
+      - 'core-data/**'
+      - 'core-geo/**'
+      - 'service/**'
+      - 'xposed/**'
+      - 'gradle/**'
+      - 'tools/verify_16kb.sh'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
+      - 'gradle.properties'
+      - '.github/workflows/ci-build.yml'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-verify-16kb:
+    name: Build globalDebug arm64-v8a & Verify 16KB
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Repository hygiene check
+        run: |
+          set -euo pipefail
+          BAD_FILES=$(git ls-files | grep -E '(\.(apk|aab|jks|keystore)$|^keystore\.properties$|^local\.yml$|^archive/)' || true)
+          if [ -n "$BAD_FILES" ]; then
+            echo "ERROR: Prohibited files are tracked in git:" >&2
+            echo "$BAD_FILES" >&2
+            exit 1
+          fi
+          if ! grep -q 'android:value="YOUR_AMAP_API_KEY"' app/src/main/AndroidManifest.xml; then
+            echo "ERROR: app/src/main/AndroidManifest.xml must keep YOUR_AMAP_API_KEY placeholder." >&2
+            exit 1
+          fi
+          echo "OK: Repository hygiene check passed."
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Install Android SDK 37, Build-Tools 36.0.0, NDK r28c, CMake 3.31.6
+        run: |
+          set -euo pipefail
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          SDK_LIST="$("$SDKMANAGER" --list 2>/dev/null || true)"
+          if printf '%s\n' "$SDK_LIST" | grep -q 'platforms;android-37\.0'; then
+            PLATFORM_PKG="platforms;android-37.0"
+          else
+            PLATFORM_PKG="platforms;android-37"
+          fi
+          echo "Installing Android SDK packages: $PLATFORM_PKG, build-tools;36.0.0, ndk;28.2.13676358, cmake;3.31.6"
+          "$SDKMANAGER" --install \
+            "$PLATFORM_PKG" \
+            "build-tools;36.0.0" \
+            "ndk;28.2.13676358" \
+            "cmake;3.31.6"
+
+      - name: Build globalDebug APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon :app:assembleGlobalDebug
+
+      - name: Verify 16 KB alignment & generate checksum
+        id: verify
+        run: |
+          set -euo pipefail
+          APK_PATH=$(find app/build/outputs/apk/global/debug -maxdepth 1 -name 'LocationSpoofer-*-globalDebug-arm64-v8a.apk' | head -n 1)
+          if [ -z "$APK_PATH" ] || [ ! -f "$APK_PATH" ]; then
+            echo "ERROR: Expected arm64-v8a globalDebug APK not found." >&2
+            ls -la app/build/outputs/apk/global/debug || true
+            exit 1
+          fi
+          bash tools/verify_16kb.sh "$APK_PATH" --summary-out verify-16kb.md
+          cat verify-16kb.md >> "$GITHUB_STEP_SUMMARY"
+
+          mkdir -p dist
+          cp "$APK_PATH" dist/
+          APK_NAME=$(basename "$APK_PATH")
+          (cd dist && sha256sum "$APK_NAME" > "${APK_NAME}.sha256")
+          echo "apk_name=$APK_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Upload verified test APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.verify.outputs.apk_name }}
+          path: |
+            dist/*.apk
+            dist/*.sha256
+          retention-days: 14

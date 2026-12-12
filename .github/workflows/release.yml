@@ -1,0 +1,248 @@
+name: Release Global arm64 16KB
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v3.0.91-16kb-r3)'
+        required: true
+        type: string
+      build_type:
+        description: 'Build type (debug = default test build; release = requires keystore secrets)'
+        required: false
+        default: 'debug'
+        type: choice
+        options:
+          - debug
+          - release
+      prerelease:
+        description: 'Mark GitHub Release as pre-release'
+        required: false
+        default: false
+        type: boolean
+      release_notes:
+        description: 'Optional summary prepended to the auto-generated release notes'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build, Verify 16KB & Publish Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve release parameters
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_BUILD_TYPE: ${{ inputs.build_type }}
+          INPUT_PRERELEASE: ${{ inputs.prerelease }}
+          VAR_BUILD_TYPE: ${{ vars.RELEASE_BUILD_TYPE }}
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            TAG="$INPUT_TAG"
+            BUILD_TYPE="${INPUT_BUILD_TYPE:-debug}"
+            IS_PRERELEASE="${INPUT_PRERELEASE:-false}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+            BUILD_TYPE="${VAR_BUILD_TYPE:-debug}"
+            if echo "$TAG" | grep -qiE '-(alpha|beta|rc)([.-][0-9]+)?$'; then
+              IS_PRERELEASE="true"
+            else
+              IS_PRERELEASE="false"
+            fi
+          fi
+
+          if [ -z "$TAG" ]; then
+            echo "ERROR: Release tag cannot be empty." >&2
+            exit 1
+          fi
+
+          VERSION_NAME=$(grep '^APP_VERSION_NAME=' gradle.properties | head -n 1 | cut -d'=' -f2 | tr -d '\r')
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "build_type=$BUILD_TYPE" >> "$GITHUB_OUTPUT"
+          echo "is_prerelease=$IS_PRERELEASE" >> "$GITHUB_OUTPUT"
+          echo "Resolved: tag=$TAG, version=$VERSION_NAME, build_type=$BUILD_TYPE, prerelease=$IS_PRERELEASE"
+
+      - name: Repository hygiene check
+        run: |
+          set -euo pipefail
+          BAD_FILES=$(git ls-files | grep -E '(\.(apk|aab|jks|keystore)$|^keystore\.properties$|^local\.yml$|^archive/)' || true)
+          if [ -n "$BAD_FILES" ]; then
+            echo "ERROR: Prohibited files are tracked in git:" >&2
+            echo "$BAD_FILES" >&2
+            exit 1
+          fi
+          if ! grep -q 'android:value="YOUR_AMAP_API_KEY"' app/src/main/AndroidManifest.xml; then
+            echo "ERROR: app/src/main/AndroidManifest.xml must keep YOUR_AMAP_API_KEY placeholder." >&2
+            exit 1
+          fi
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Install Android SDK 37, Build-Tools 36.0.0, NDK r28c, CMake 3.31.6
+        run: |
+          set -euo pipefail
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          SDK_LIST="$("$SDKMANAGER" --list 2>/dev/null || true)"
+          if printf '%s\n' "$SDK_LIST" | grep -q 'platforms;android-37\.0'; then
+            PLATFORM_PKG="platforms;android-37.0"
+          else
+            PLATFORM_PKG="platforms;android-37"
+          fi
+          "$SDKMANAGER" --install \
+            "$PLATFORM_PKG" \
+            "build-tools;36.0.0" \
+            "ndk;28.2.13676358" \
+            "cmake;3.31.6"
+
+      - name: Prepare release keystore (when build_type=release)
+        if: steps.meta.outputs.build_type == 'release'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "ERROR: build_type=release requires secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD." >&2
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/keystore.jks"
+
+      - name: Build Global arm64-v8a APK
+        env:
+          BUILD_TYPE: ${{ steps.meta.outputs.build_type }}
+          KEYSTORE_FILE_PATH: ${{ runner.temp }}/keystore.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          chmod +x ./gradlew
+          if [ "$BUILD_TYPE" = "release" ]; then
+            ./gradlew --no-daemon :app:assembleGlobalRelease
+          else
+            ./gradlew --no-daemon :app:assembleGlobalDebug
+          fi
+
+      - name: Verify 16 KB alignment & prepare release assets
+        id: package
+        env:
+          BUILD_TYPE: ${{ steps.meta.outputs.build_type }}
+        run: |
+          set -euo pipefail
+          if [ "$BUILD_TYPE" = "release" ]; then
+            APK_DIR="app/build/outputs/apk/global/release"
+            APK_GLOB="LocationSpoofer-*-globalRelease-arm64-v8a.apk"
+          else
+            APK_DIR="app/build/outputs/apk/global/debug"
+            APK_GLOB="LocationSpoofer-*-globalDebug-arm64-v8a.apk"
+          fi
+
+          APK_PATH=$(find "$APK_DIR" -maxdepth 1 -name "$APK_GLOB" | head -n 1)
+          if [ -z "$APK_PATH" ] || [ ! -f "$APK_PATH" ]; then
+            echo "ERROR: Expected APK ($APK_GLOB) not found in $APK_DIR" >&2
+            ls -la "$APK_DIR" || true
+            exit 1
+          fi
+
+          bash tools/verify_16kb.sh "$APK_PATH" --summary-out verify-16kb.md
+          cat verify-16kb.md >> "$GITHUB_STEP_SUMMARY"
+
+          mkdir -p dist
+          cp "$APK_PATH" dist/
+          APK_NAME=$(basename "$APK_PATH")
+          (cd dist && sha256sum "$APK_NAME" > "${APK_NAME}.sha256")
+          echo "apk_name=$APK_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Generate release notes
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+          BUILD_TYPE: ${{ steps.meta.outputs.build_type }}
+          CUSTOM_NOTES: ${{ inputs.release_notes }}
+        run: |
+          set -euo pipefail
+          PREV_TAG=$(git tag --sort=-creatordate | grep -vx "$TAG" | head -n 1 || true)
+
+          {
+            echo "## LocationSpoofer Global 16 KB (${TAG})"
+            echo ""
+            if [ "$BUILD_TYPE" = "release" ]; then
+              echo "> 本版本使用独立 Release 密钥签名，由 GitHub Actions 自动构建并通过 16 KB 页面对齐检查。"
+            else
+              echo "> **测试构建声明**：本版本使用 **debug 签名**，由 GitHub Actions 自动构建并通过 16 KB 页面对齐检查，仅供测试使用。"
+            fi
+            echo ""
+
+            if [ -n "$CUSTOM_NOTES" ]; then
+              echo "### 版本说明"
+              echo ""
+              printf '%s\n' "$CUSTOM_NOTES"
+              echo ""
+            fi
+
+            echo "### 变更记录"
+            echo ""
+            if [ -n "$PREV_TAG" ]; then
+              echo "对比上一个版本 \`${PREV_TAG}\`："
+              echo ""
+              COMMITS=$(git log "${PREV_TAG}..HEAD" --no-merges --pretty=format:'- %s (%h)' || true)
+            else
+              COMMITS=$(git log -n 20 --no-merges --pretty=format:'- %s (%h)' || true)
+            fi
+            if [ -n "$COMMITS" ]; then
+              printf '%s\n' "$COMMITS"
+            else
+              echo "- 常规维护与构建更新"
+            fi
+            echo ""
+
+            cat verify-16kb.md
+            echo ""
+            echo "### 安装提醒"
+            echo ""
+            echo "- 仅包含 **global** 变体与 **arm64-v8a** ABI，需 Root + LSPosed（作用域勾选：**系统框架、电话、蓝牙**）并重启生效。"
+            echo "- 若之前安装过不同签名的版本，请先备份数据并卸载旧版后再安装。"
+            echo "- 高德 API Key 请在 App 内「设置 → 地图引擎 → 高德地图 API Key」自行填入。"
+          } > release-body.md
+
+          cat release-body.md
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "${{ steps.meta.outputs.tag }} — Global arm64 ${{ steps.meta.outputs.build_type == 'release' && 'release' || 'test' }} build"
+          body_path: release-body.md
+          prerelease: ${{ steps.meta.outputs.is_prerelease == 'true' }}
+          files: |
+            dist/*.apk
+            dist/*.sha256
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
