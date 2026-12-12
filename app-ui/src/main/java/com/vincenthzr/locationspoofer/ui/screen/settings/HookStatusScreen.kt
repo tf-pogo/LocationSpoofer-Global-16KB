@@ -33,7 +33,7 @@ import com.vincenthzr.locationspoofer.ui.theme.AppColors
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import top.yukonga.miuix.kmp.basic.Card as MiuixCard
+import com.vincenthzr.locationspoofer.ui.components.ExpressiveCard as MiuixCard
 
 private val StateRed = Color(0xFFE5534B)
 private val StateGray = Color(0xFF8B949E)

@@ -89,6 +89,9 @@ class MainViewModel(
                 AppMapType.NORMAL
             },
             mapEngine = resolveInitialMapEngine(),
+            bottomBarStyle = com.vincenthzr.locationspoofer.data.model.BottomBarStyle.fromName(
+                settingsRepository.getBottomBarStyle()
+            ),
             rootSolution = try {
                 RootSolution.valueOf(settingsRepository.getRootSolution())
             } catch (e: Exception) {

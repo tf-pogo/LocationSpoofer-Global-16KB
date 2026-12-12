@@ -213,60 +213,52 @@ fun LocationControlPanel(
                     }
                 }
 
-                // 未模拟且处于 COLLAPSED 状态下的定点模拟胶囊按钮（间距内聚，收缩与渐隐严格同周期，绝无二次伸长）
+                // 未模拟且处于 COLLAPSED 状态下的定点模拟胶囊按钮
                 AnimatedVisibility(
                     visible = !uiState.isSpoofingActive && panelState == LocationPanelState.COLLAPSED,
                     enter = expandHorizontally(tween(200, easing = FastOutSlowInEasing)) + fadeIn(tween(200)),
                     exit = shrinkHorizontally(tween(180, easing = FastOutSlowInEasing)) + fadeOut(tween(180))
                 ) {
-                    Box(
+                    Surface(
+                        onClick = onStartFixedSpoofing,
                         modifier = Modifier
                             .padding(start = 8.dp)
-                            .height(52.dp)
-                            .shadow(
-                                elevation = 6.dp,
-                                shape = RoundedCornerShape(26.dp),
-                                ambientColor = Color.Black.copy(alpha = 0.08f),
-                                spotColor = AccentBlue.copy(alpha = 0.32f)
-                            )
-                            .clip(RoundedCornerShape(26.dp))
-                            .background(AccentBlue)
-                            .noRippleClickable(onClick = onStartFixedSpoofing),
-                        contentAlignment = Alignment.Center
+                            .height(54.dp),
+                        shape = androidx.compose.foundation.shape.CircleShape,
+                        color = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary,
+                        shadowElevation = 5.dp
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxHeight()
-                                .padding(horizontal = 16.dp),
+                                .padding(horizontal = 18.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
                         ) {
                             if (uiState.isSavingConfig) {
                                 CircularProgressIndicator(
                                     modifier = Modifier.size(18.dp),
-                                    color = Color.White,
+                                    color = MaterialTheme.colorScheme.onPrimary,
                                     strokeWidth = 2.dp
                                 )
                                 Spacer(Modifier.width(6.dp))
                                 Text(
                                     stringResource(R.string.starting_ellipsis),
-                                    fontSize = 13.5.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color.White
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold
                                 )
                             } else {
                                 Icon(
                                     Icons.Rounded.MyLocation,
                                     contentDescription = null,
-                                    tint = Color.White,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(Modifier.width(6.dp))
                                 Text(
                                     stringResource(R.string.fixed_simulation),
-                                    fontSize = 13.5.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color.White
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold
                                 )
                             }
                         }
@@ -274,7 +266,7 @@ fun LocationControlPanel(
                 }
             }
 
-            // 目标坐标及操作卡片（包含定点模拟按钮，随抽屉 offset 顺畅沉降）
+            // 目标坐标及操作卡片（MD3 Expressive 28.dp 色调大卡片）
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -284,9 +276,10 @@ fun LocationControlPanel(
                         }
                     }
                     .then(dragGestureModifier),
-                shape = RoundedCornerShape(22.dp),
-                color = MaterialTheme.colorScheme.surface,
-                shadowElevation = 8.dp
+                shape = RoundedCornerShape(28.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                shadowElevation = 6.dp,
+                tonalElevation = 2.dp
             ) {
                 Column(
                     modifier = Modifier

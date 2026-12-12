@@ -783,3 +783,8 @@ internal fun MainViewModel.handleSpoofingIntent(intent: SpoofingIntent) {
         is SpoofingIntent.RequestCurrentLocation -> {} // Typically requires Context, will pass to a callback instead
     }
 }
+
+fun MainViewModel.setBottomBarStyle(style: com.vincenthzr.locationspoofer.data.model.BottomBarStyle) {
+    settingsRepository.setBottomBarStyle(style.name)
+    _uiState.update { it.copy(bottomBarStyle = style) }
+}

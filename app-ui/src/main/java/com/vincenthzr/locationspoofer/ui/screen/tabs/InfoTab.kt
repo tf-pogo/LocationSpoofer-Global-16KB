@@ -1,32 +1,34 @@
 package com.vincenthzr.locationspoofer.ui.screen.tabs
 
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.DirectionsWalk
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BatteryChargingFull
-import androidx.compose.material.icons.rounded.Devices
+import androidx.compose.material.icons.rounded.BlurOn
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.ViewCarousel
 import androidx.compose.material.icons.rounded.VpnKey
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -36,23 +38,32 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import com.vincenthzr.locationspoofer.ui.BuildConfig
-import com.vincenthzr.locationspoofer.ui.R
+import androidx.compose.ui.window.Dialog
 import com.vincenthzr.locationspoofer.data.model.AppState
+import com.vincenthzr.locationspoofer.data.model.BottomBarStyle
 import com.vincenthzr.locationspoofer.data.model.MapEngine
 import com.vincenthzr.locationspoofer.progress.AdaptationProgress
 import com.vincenthzr.locationspoofer.progress.AdaptationProgressSource
-import com.vincenthzr.locationspoofer.vendor.VendorProfile
+import com.vincenthzr.locationspoofer.ui.BuildConfig
+import com.vincenthzr.locationspoofer.ui.R
+import com.vincenthzr.locationspoofer.ui.components.ExpressiveIconBadge
+import com.vincenthzr.locationspoofer.ui.components.ExpressiveStatusPill
+import com.vincenthzr.locationspoofer.ui.components.expressiveSegmentedShape
 import com.vincenthzr.locationspoofer.ui.screen.FooterLinks
 import com.vincenthzr.locationspoofer.ui.screen.LANGUAGES
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
-import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
-import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
-import com.vincenthzr.locationspoofer.ui.theme.AppColors
-import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
+import com.vincenthzr.locationspoofer.vendor.VendorProfile
 import com.vincenthzr.locationspoofer.viewmodel.MainViewModel
 import com.vincenthzr.locationspoofer.viewmodel.getSavedLanguage
-import top.yukonga.miuix.kmp.basic.Card as MiuixCard
+import com.vincenthzr.locationspoofer.viewmodel.setBottomBarStyle
+
+private data class SettingsEntrySpec(
+    val icon: ImageVector,
+    val containerColor: Color,
+    val contentColor: Color,
+    val title: String,
+    val previewChip: String? = null,
+    val onClick: () -> Unit
+)
 
 @Composable
 fun InfoTab(
@@ -69,15 +80,14 @@ fun InfoTab(
     onNavigateToEnvTokens: () -> Unit = {}
 ) {
     val isDark = isSystemInDarkTheme()
+    var showBottomBarStyleDialog by remember { mutableStateOf(false) }
 
-    // 获取当前生效的语言名称
     val defaultLangText = stringResource(R.string.default_language)
     val savedLangCode = viewModel.getSavedLanguage()
     val currentLangName = remember(savedLangCode, defaultLangText) {
         LANGUAGES.firstOrNull { it.code == savedLangCode }?.nativeName ?: defaultLangText
     }
 
-    // 本机在适配进度表里的状态（只读本地缓存 / 内置文档，不联网），非全局方案不依赖系统适配，不显示
     val progressContext = LocalContext.current
     val statusVerified = stringResource(R.string.progress_status_verified)
     val statusPartial = stringResource(R.string.progress_status_partial)
@@ -103,7 +113,6 @@ fun InfoTab(
     )
     val currentRealismLevelName = realismLevelNames.getOrNull(uiState.realismLevel) ?: realismLevelNames[2]
 
-    // 获取当前地图引擎名称
     val autoText = stringResource(R.string.map_engine_auto)
     val amapText = stringResource(R.string.map_engine_amap)
     val baiduText = stringResource(R.string.map_engine_baidu)
@@ -119,37 +128,113 @@ fun InfoTab(
         }
     }
 
+    val currentBottomBarStyleLabel = when (uiState.bottomBarStyle) {
+        BottomBarStyle.LIQUID_GLASS -> stringResource(R.string.bottom_bar_style_liquid_glass)
+        BottomBarStyle.MATERIAL_EXPRESSIVE -> stringResource(R.string.bottom_bar_style_md3_expressive)
+    }
+
+    val scheme = MaterialTheme.colorScheme
+    val entries = listOf(
+        SettingsEntrySpec(
+            icon = Icons.Rounded.BlurOn,
+            containerColor = scheme.primaryContainer,
+            contentColor = scheme.onPrimaryContainer,
+            title = stringResource(R.string.bottom_bar_style_title),
+            previewChip = currentBottomBarStyleLabel,
+            onClick = { showBottomBarStyleDialog = true }
+        ),
+        SettingsEntrySpec(
+            icon = Icons.Rounded.Language,
+            containerColor = scheme.secondaryContainer,
+            contentColor = scheme.onSecondaryContainer,
+            title = stringResource(R.string.select_language),
+            previewChip = currentLangName,
+            onClick = onNavigateToLanguage
+        ),
+        SettingsEntrySpec(
+            icon = Icons.Rounded.Map,
+            containerColor = scheme.tertiaryContainer,
+            contentColor = scheme.onTertiaryContainer,
+            title = stringResource(R.string.map_config),
+            previewChip = currentEngineName,
+            onClick = onNavigateToMapEngine
+        ),
+        SettingsEntrySpec(
+            icon = Icons.AutoMirrored.Rounded.DirectionsWalk,
+            containerColor = scheme.primaryContainer,
+            contentColor = scheme.onPrimaryContainer,
+            title = stringResource(R.string.motion_realism_title),
+            previewChip = currentRealismLevelName,
+            onClick = onNavigateToMotionRealism
+        ),
+        SettingsEntrySpec(
+            icon = Icons.Rounded.Security,
+            containerColor = scheme.tertiaryContainer,
+            contentColor = scheme.onTertiaryContainer,
+            title = stringResource(R.string.env_and_signature),
+            onClick = onNavigateToSignatureAuth
+        ),
+        SettingsEntrySpec(
+            icon = Icons.Rounded.Shield,
+            containerColor = scheme.primaryContainer,
+            contentColor = scheme.onPrimaryContainer,
+            title = stringResource(R.string.root_solution_title),
+            onClick = onNavigateToRootDiagnostics
+        ),
+        SettingsEntrySpec(
+            icon = Icons.Rounded.Devices,
+            containerColor = scheme.secondaryContainer,
+            contentColor = scheme.onSecondaryContainer,
+            title = stringResource(R.string.system_adaptation_title),
+            previewChip = adaptationStatusChip,
+            onClick = onNavigateToVendorScheme
+        ),
+        SettingsEntrySpec(
+            icon = Icons.Rounded.BatteryChargingFull,
+            containerColor = scheme.tertiaryContainer,
+            contentColor = scheme.onTertiaryContainer,
+            title = stringResource(R.string.background_keep_alive_title),
+            onClick = onNavigateToBackgroundKeepAlive
+        ),
+        SettingsEntrySpec(
+            icon = Icons.Rounded.VpnKey,
+            containerColor = scheme.secondaryContainer,
+            contentColor = scheme.onSecondaryContainer,
+            title = stringResource(R.string.env_datasource_tokens_title),
+            onClick = onNavigateToEnvTokens
+        )
+    )
+
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.background(isDark))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 16.dp),
-            contentPadding = PaddingValues(bottom = tabBarHeight + 24.dp),
+            contentPadding = PaddingValues(bottom = tabBarHeight + 28.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // 顶部软件品牌与简介 Hero 区域（替换原先单调的信息图标与标题）
+            // 1. 顶部品牌 Hero 区域（MD3 Expressive 排版与动态色图标）
             item {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .statusBarsPadding()
-                        .padding(top = 18.dp, bottom = 12.dp),
+                        .padding(top = 20.dp, bottom = 8.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // 软件图标（原生平滑圆角与柔和阴影，无外层黑边缝隙）
                     Box(
                         modifier = Modifier
-                            .size(72.dp)
+                            .size(76.dp)
                             .shadow(
-                                elevation = 6.dp,
-                                shape = RoundedCornerShape(18.dp),
+                                elevation = 4.dp,
+                                shape = CircleShape,
                                 clip = false
                             )
-                            .clip(RoundedCornerShape(18.dp)),
+                            .clip(CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         AndroidView(
@@ -157,11 +242,9 @@ fun InfoTab(
                                 android.widget.ImageView(ctx).apply {
                                     scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
                                     try {
-                                        val icon =
-                                            ctx.packageManager.getApplicationIcon(ctx.packageName)
+                                        val icon = ctx.packageManager.getApplicationIcon(ctx.packageName)
                                         setImageDrawable(icon)
-                                    } catch (e: Exception) {
-                                        // fallback
+                                    } catch (_: Exception) {
                                     }
                                 }
                             },
@@ -171,168 +254,274 @@ fun InfoTab(
 
                     Spacer(Modifier.height(14.dp))
 
-                    // 软件名称
                     Text(
                         text = stringResource(R.string.app_name),
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onBackground
                     )
 
                     Spacer(Modifier.height(6.dp))
 
-                    // 软件简介介绍
                     Text(
                         text = stringResource(R.string.app_slogan),
-                        fontSize = 13.sp,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(horizontal = 20.dp)
+                        modifier = Modifier.padding(horizontal = 24.dp)
                     )
                 }
             }
 
-            // 设置聚合卡片：原来的 6 个"软件配置"区块拆开后，各自独立成页，
-            // 这里收进一个紧凑列表，避免变成 6 个各自占一屏高度的大卡片。
+            // 2. Material Design 3 Expressive 分段设置卡片组（24.dp 外圆角 / 6.dp 内接缝 / 2.dp 间距）
             item {
-                MiuixCard(
+                Column(
                     modifier = Modifier.fillMaxWidth(),
-                    cornerRadius = 18.dp,
-                    insideMargin = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
-                    Column {
-                        SettingsEntryRow(
-                            icon = Icons.Rounded.Language,
-                            tint = AccentBlue,
-                            title = stringResource(R.string.select_language),
-                            previewChip = currentLangName,
-                            onClick = onNavigateToLanguage
-                        )
-                        SettingsEntryDivider()
-                        SettingsEntryRow(
-                            icon = Icons.Rounded.Map,
-                            tint = AccentGreen,
-                            title = stringResource(R.string.map_config),
-                            previewChip = currentEngineName,
-                            onClick = onNavigateToMapEngine
-                        )
-                        SettingsEntryDivider()
-                        SettingsEntryRow(
-                            icon = Icons.AutoMirrored.Rounded.DirectionsWalk,
-                            tint = AccentOrange,
-                            title = stringResource(R.string.motion_realism_title),
-                            previewChip = currentRealismLevelName,
-                            onClick = onNavigateToMotionRealism
-                        )
-                        SettingsEntryDivider()
-                        SettingsEntryRow(
-                            icon = Icons.Rounded.Security,
-                            tint = AccentOrange,
-                            title = stringResource(R.string.env_and_signature),
-                            onClick = onNavigateToSignatureAuth
-                        )
-                        SettingsEntryDivider()
-                        SettingsEntryRow(
-                            icon = Icons.Rounded.Shield,
-                            tint = AccentBlue,
-                            title = stringResource(R.string.root_solution_title),
-                            onClick = onNavigateToRootDiagnostics
-                        )
-                        SettingsEntryDivider()
-                        // 本机适配状态 + 厂商适配方案（仅全局方案可选），完整进度在它的二级页面
-                        SettingsEntryRow(
-                            icon = Icons.Rounded.Devices,
-                            tint = AccentGreen,
-                            title = stringResource(R.string.system_adaptation_title),
-                            previewChip = adaptationStatusChip,
-                            onClick = onNavigateToVendorScheme
-                        )
-                        SettingsEntryDivider()
-                        SettingsEntryRow(
-                            icon = Icons.Rounded.BatteryChargingFull,
-                            tint = AccentOrange,
-                            title = stringResource(R.string.background_keep_alive_title),
-                            onClick = onNavigateToBackgroundKeepAlive
-                        )
-                        SettingsEntryDivider()
-                        SettingsEntryRow(
-                            icon = Icons.Rounded.VpnKey,
-                            tint = AccentBlue,
-                            title = stringResource(R.string.env_datasource_tokens_title),
-                            onClick = onNavigateToEnvTokens
+                    entries.forEachIndexed { index, entry ->
+                        ExpressiveSettingsRow(
+                            entry = entry,
+                            shape = expressiveSegmentedShape(index = index, count = entries.size)
                         )
                     }
                 }
             }
 
-            // 3. 底部开源协议与项目链接
+            // 3. 底部维护者信息与开源入口
             item {
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(4.dp))
                 FooterLinks(isDark = isDark)
             }
         }
     }
-}
 
-/** 设置聚合卡片里的单行入口：图标 + 标题 + 可选状态预览 chip + 箭头。 */
-@Composable
-private fun SettingsEntryRow(
-    icon: ImageVector,
-    tint: Color,
-    title: String,
-    onClick: () -> Unit,
-    previewChip: String? = null
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .noRippleClickable(onClick = onClick)
-            .padding(vertical = 11.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(
-            modifier = Modifier
-                .size(34.dp)
-                .clip(RoundedCornerShape(11.dp))
-                .background(tint.copy(alpha = 0.12f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
-        }
-        Spacer(Modifier.width(12.dp))
-        Text(
-            text = title,
-            fontSize = 14.5.sp,
-            fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f)
-        )
-        if (previewChip != null) {
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(tint.copy(alpha = 0.1f))
-                    .padding(horizontal = 7.dp, vertical = 2.5.dp)
-            ) {
-                Text(text = previewChip, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = tint)
-            }
-            Spacer(Modifier.width(8.dp))
-        }
-        Icon(
-            imageVector = Icons.Rounded.ChevronRight,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
-            modifier = Modifier.size(18.dp)
+    if (showBottomBarStyleDialog) {
+        BottomBarStyleSelectorDialog(
+            currentStyle = uiState.bottomBarStyle,
+            onSelect = { style ->
+                viewModel.setBottomBarStyle(style)
+                showBottomBarStyleDialog = false
+            },
+            onDismiss = { showBottomBarStyleDialog = false }
         )
     }
 }
 
 @Composable
-private fun SettingsEntryDivider() {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(0.6.dp)
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
-    )
+private fun ExpressiveSettingsRow(
+    entry: SettingsEntrySpec,
+    shape: Shape
+) {
+    Surface(
+        onClick = entry.onClick,
+        modifier = Modifier.fillMaxWidth(),
+        shape = shape,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        contentColor = MaterialTheme.colorScheme.onSurface
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            ExpressiveIconBadge(
+                icon = entry.icon,
+                containerColor = entry.containerColor,
+                contentColor = entry.contentColor,
+                size = 38.dp,
+                iconSize = 20.dp,
+                shape = RoundedCornerShape(13.dp)
+            )
+            Spacer(Modifier.width(14.dp))
+            Text(
+                text = entry.title,
+                style = MaterialTheme.typography.titleSmall,
+                fontSize = 15.sp,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f)
+            )
+            if (entry.previewChip != null) {
+                ExpressiveStatusPill(
+                    text = entry.previewChip,
+                    containerColor = entry.containerColor,
+                    contentColor = entry.contentColor
+                )
+                Spacer(Modifier.width(8.dp))
+            }
+            Icon(
+                imageVector = Icons.Rounded.ChevronRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                modifier = Modifier.size(20.dp)
+            )
+        }
+    }
+}
+
+/**
+ * Material Design 3 Expressive 悬浮底栏样式切换弹窗：
+ * 支持实时在「液态玻璃（原版）」与「MD3 悬浮栏（纯 Material Design 3 Expressive）」间切换。
+ */
+@Composable
+private fun BottomBarStyleSelectorDialog(
+    currentStyle: BottomBarStyle,
+    onSelect: (BottomBarStyle) -> Unit,
+    onDismiss: () -> Unit
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(28.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            tonalElevation = 6.dp
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(22.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    ExpressiveIconBadge(
+                        icon = Icons.Rounded.BlurOn,
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        size = 42.dp,
+                        iconSize = 22.dp,
+                        shape = CircleShape
+                    )
+                    Column {
+                        Text(
+                            text = stringResource(R.string.bottom_bar_style_title),
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = stringResource(R.string.bottom_bar_style_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(2.dp))
+
+                BottomBarStyleOptionCard(
+                    icon = Icons.Rounded.AutoAwesome,
+                    title = stringResource(R.string.bottom_bar_style_liquid_glass),
+                    description = stringResource(R.string.bottom_bar_style_liquid_glass_desc),
+                    selected = currentStyle == BottomBarStyle.LIQUID_GLASS,
+                    onClick = { onSelect(BottomBarStyle.LIQUID_GLASS) }
+                )
+
+                BottomBarStyleOptionCard(
+                    icon = Icons.Rounded.ViewCarousel,
+                    title = stringResource(R.string.bottom_bar_style_md3_expressive),
+                    description = stringResource(R.string.bottom_bar_style_md3_expressive_desc),
+                    selected = currentStyle == BottomBarStyle.MATERIAL_EXPRESSIVE,
+                    onClick = { onSelect(BottomBarStyle.MATERIAL_EXPRESSIVE) }
+                )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 4.dp),
+                    horizontalArrangement = Arrangement.End
+                ) {
+                    TextButton(onClick = onDismiss, shape = CircleShape) {
+                        Text(
+                            text = stringResource(R.string.close),
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BottomBarStyleOptionCard(
+    icon: ImageVector,
+    title: String,
+    description: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val containerColor = if (selected) {
+        MaterialTheme.colorScheme.primaryContainer
+    } else {
+        MaterialTheme.colorScheme.surfaceContainer
+    }
+    val contentColor = if (selected) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
+    val border = if (selected) {
+        BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary)
+    } else {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+    }
+
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(22.dp),
+        color = containerColor,
+        contentColor = contentColor,
+        border = border
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            ExpressiveIconBadge(
+                icon = icon,
+                containerColor = if (selected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHighest
+                },
+                contentColor = if (selected) {
+                    MaterialTheme.colorScheme.onPrimary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+                size = 40.dp,
+                iconSize = 20.dp,
+                shape = CircleShape
+            )
+            Spacer(Modifier.width(14.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = contentColor
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = contentColor.copy(alpha = 0.8f)
+                )
+            }
+            if (selected) {
+                Spacer(Modifier.width(10.dp))
+                Icon(
+                    imageVector = Icons.Rounded.CheckCircle,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+        }
+    }
 }

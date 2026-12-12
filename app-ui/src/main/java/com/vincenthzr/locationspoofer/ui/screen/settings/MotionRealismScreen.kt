@@ -47,7 +47,7 @@ import com.vincenthzr.locationspoofer.viewmodel.setSpeedFluctuationPct
 import com.vincenthzr.locationspoofer.viewmodel.setUseGaitTemplate
 import com.vincenthzr.locationspoofer.viewmodel.startGaitRecording
 import kotlin.math.roundToInt
-import top.yukonga.miuix.kmp.basic.Card as MiuixCard
+import com.vincenthzr.locationspoofer.ui.components.ExpressiveCard as MiuixCard
 
 @Composable
 fun MotionRealismScreen(

@@ -74,6 +74,12 @@ class SettingsRepository(private val settingsManager: SettingsManager) {
         settingsManager.mapEngine = value
     }
 
+    fun getBottomBarStyle(): String = settingsManager.bottomBarStyle
+
+    fun setBottomBarStyle(value: String) {
+        settingsManager.bottomBarStyle = value
+    }
+
     fun getRootSolution(): String = settingsManager.rootSolution
 
     fun setRootSolution(value: String) {

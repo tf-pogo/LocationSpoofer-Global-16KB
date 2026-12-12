@@ -26,7 +26,7 @@ import com.vincenthzr.locationspoofer.ui.theme.AppColors
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import com.vincenthzr.locationspoofer.viewmodel.MainViewModel
 import com.vincenthzr.locationspoofer.viewmodel.stopSpoofing
-import top.yukonga.miuix.kmp.basic.Card as MiuixCard
+import com.vincenthzr.locationspoofer.ui.components.ExpressiveCard as MiuixCard
 
 @Composable
 fun ActionButtons(
@@ -36,24 +36,31 @@ fun ActionButtons(
     onStartFixedSpoofing: () -> Unit
 ) {
     if (uiState.isSpoofingActive) {
-        val stopColor by animateColorAsState(
-            targetValue = MaterialTheme.colorScheme.error,
-            animationSpec = tween(300), label = "stop_color"
+        val stopBg by animateColorAsState(
+            targetValue = MaterialTheme.colorScheme.errorContainer,
+            animationSpec = tween(260), label = "stop_bg"
+        )
+        val stopFg by animateColorAsState(
+            targetValue = MaterialTheme.colorScheme.onErrorContainer,
+            animationSpec = tween(260), label = "stop_fg"
         )
         Button(
             onClick = { viewModel.stopSpoofing() },
             modifier = Modifier
                 .fillMaxWidth()
-                .height(50.dp),
-            shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = stopColor)
+                .height(54.dp),
+            shape = CircleShape,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = stopBg,
+                contentColor = stopFg
+            )
         ) {
-            Icon(Icons.Rounded.Stop, null, modifier = Modifier.size(20.dp))
+            Icon(Icons.Rounded.StopCircle, null, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
             Text(
                 stringResource(R.string.stop_simulation),
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold
             )
         }
     } else {
@@ -62,9 +69,12 @@ fun ActionButtons(
             enabled = !uiState.isSavingConfig,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(50.dp),
-            shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = AccentBlue)
+                .height(54.dp),
+            shape = CircleShape,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
+            )
         ) {
             if (uiState.isSavingConfig) {
                 CircularProgressIndicator(
@@ -73,14 +83,18 @@ fun ActionButtons(
                     strokeWidth = 2.dp
                 )
                 Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.starting_ellipsis), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text(
+                    stringResource(R.string.starting_ellipsis),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold
+                )
             } else {
-                Icon(Icons.Rounded.MyLocation, null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
+                Icon(Icons.Rounded.MyLocation, null, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
                 Text(
                     stringResource(R.string.fixed_simulation),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold
                 )
             }
         }

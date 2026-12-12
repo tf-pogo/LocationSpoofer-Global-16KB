@@ -703,4 +703,10 @@
     <string name="engine_open_short">开放</string>
     <string name="map_engine_open_hint">使用公开栅格瓦片（高德/Esri），无需 API Key，也不依赖作者服务器。瓦片端点是第三方公共服务、无 SLA；失效时可替换为其它栅格源。</string>
     <string name="map_engine_key_warning">内置的 AMap/Baidu/Google key 绑定作者原始签名证书，重打包后会鉴权失败。请填写自己的 key，或改用“开放地图”。</string>
+    <string name="bottom_bar_style_title">悬浮底栏样式</string>
+    <string name="bottom_bar_style_subtitle">可在原版液态玻璃与纯 Material Design 3 Expressive 悬浮底栏之间自由切换</string>
+    <string name="bottom_bar_style_liquid_glass">液态玻璃</string>
+    <string name="bottom_bar_style_liquid_glass_desc">保留原版半透明液态玻璃折射、背景模糊与重力高光效果</string>
+    <string name="bottom_bar_style_md3_expressive">MD3 悬浮栏</string>
+    <string name="bottom_bar_style_md3_expressive_desc">完全遵循 Material Design 3 Expressive 规范的动态取色悬浮胶囊底栏与弹性滑块</string>
 </resources>

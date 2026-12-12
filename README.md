@@ -29,6 +29,7 @@
 - [x] **自动化 Release 发布流程**：新增 `.github/workflows/release.yml`，支持推送 `v*` Tag 或在 GitHub Actions 手动触发，自动完成构建、16 KB 门禁校验、生成 SHA-256 与变更日志并发布 GitHub Release
 - [x] **App 图标重构与 Android 动态取色适配**：在保留原版经典 GPS 十字准心图标（`ic_menu_mylocation`）造型的基础上重构为高清矢量自适应图标（`@mipmap/ic_launcher` / `@mipmap/ic_launcher_round`），同时适配 Android 12+ 壁纸动态取色（`values-v31` / `values-night-v31` 明暗双色）与 Android 13+ Material You 桌面单色主题图标（`<monochrome>`），并同步更新全分辨率兜底图与通知栏小图标
 - [x] **修复双指拖动选点误触发地图缩小**：新增多指触控隔离层（`MapTouchGuardLayout` / `MapOverlayTouchBlocker`），在拖拽地图未松手的同时点击「添加起点 / 添加第 N 个点」等悬浮控件时，自动过滤落入悬浮控件区域的触点，避免底层高德/Google/开放地图误判为双指单击或双指捏合缩小，同时完整保留地图空白区域的正常双指缩放；同步优化开放地图 `TileMapCanvasView` 捏合切回单指拖动时的防跳动与死区处理
+- [x] **全应用 Material Design 3 Expressive UI 重构与可选悬浮底栏样式**：全量切换至 Material Design 3 Expressive 主题体系（Android 12+ Monet 动态取色、Expressive 圆角与排版层级、分段设置卡片组、全胶囊主按钮与色调悬浮控件），全面迁移原有 `MiuixCard` 至 `ExpressiveCard`；在「信息 → 悬浮底栏样式」中支持实时切换**原版液态玻璃悬浮底栏**与**纯 Material Design 3 Expressive 悬浮胶囊底栏**
 
 ### 下一阶段目标
 

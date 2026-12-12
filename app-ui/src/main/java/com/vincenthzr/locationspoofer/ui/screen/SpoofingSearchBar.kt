@@ -107,25 +107,22 @@ fun HomeSearchBar(
     modifier: Modifier = Modifier,
     focusRequester: FocusRequester? = null
 ) {
-    Box(
-        modifier = modifier
-            .height(52.dp)
-            .shadow(
-                elevation = 6.dp,
-                shape = RoundedCornerShape(26.dp),
-                ambientColor = Color.Black.copy(alpha = 0.05f),
-                spotColor = Color.Black.copy(alpha = 0.1f)
-            )
-            .background(
-                color = MaterialTheme.colorScheme.surface,
-                shape = RoundedCornerShape(26.dp)
-            ),
-        contentAlignment = Alignment.Center
+    Surface(
+        modifier = modifier.height(54.dp),
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.97f),
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        shadowElevation = 5.dp,
+        tonalElevation = 3.dp,
+        border = BorderStroke(
+            width = 0.75.dp,
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+        )
     ) {
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(end = 6.dp),
+                .padding(end = 7.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             androidx.compose.foundation.text.BasicTextField(
@@ -179,20 +176,23 @@ fun HomeSearchBar(
                 Spacer(Modifier.width(4.dp))
             }
 
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .background(AccentBlue)
-                    .clickable { onSearch() },
-                contentAlignment = Alignment.Center
+            Surface(
+                onClick = onSearch,
+                modifier = Modifier.size(40.dp),
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
             ) {
-                Icon(
-                    Icons.Rounded.Search,
-                    stringResource(R.string.search),
-                    tint = Color.White,
-                    modifier = Modifier.size(20.dp)
-                )
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        Icons.Rounded.Search,
+                        stringResource(R.string.search),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
             }
         }
     }

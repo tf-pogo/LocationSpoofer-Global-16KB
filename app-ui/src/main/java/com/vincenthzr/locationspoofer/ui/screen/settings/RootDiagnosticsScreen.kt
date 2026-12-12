@@ -41,7 +41,7 @@ import com.vincenthzr.locationspoofer.viewmodel.dismissRootSetupTestResult
 import com.vincenthzr.locationspoofer.viewmodel.requestRestartHookedApps
 import com.vincenthzr.locationspoofer.viewmodel.setRootSolution
 import com.vincenthzr.locationspoofer.viewmodel.testRootSetup
-import top.yukonga.miuix.kmp.basic.Card as MiuixCard
+import com.vincenthzr.locationspoofer.ui.components.ExpressiveCard as MiuixCard
 
 @Composable
 fun RootDiagnosticsScreen(

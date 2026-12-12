@@ -703,4 +703,10 @@ Error details: %s</string>
     <string name="engine_open_short">Open</string>
     <string name="map_engine_open_hint">Public raster tiles (AMap/Esri), no API key and no author server required. The tile endpoint is a third-party public service with no SLA; you can switch to another raster source if it stops working.</string>
     <string name="map_engine_key_warning">The built-in AMap/Baidu/Google key is bound to the original signing certificate, so it will fail after re-signing. Enter your own key, or switch to Open Map.</string>
+    <string name="bottom_bar_style_title">Bottom Bar Style</string>
+    <string name="bottom_bar_style_subtitle">Choose between Liquid Glass or pure Material Design 3 Expressive floating navigation bar</string>
+    <string name="bottom_bar_style_liquid_glass">Liquid Glass</string>
+    <string name="bottom_bar_style_liquid_glass_desc">Original translucent liquid glass refraction, backdrop blur, and tilt highlight</string>
+    <string name="bottom_bar_style_md3_expressive">MD3 Expressive</string>
+    <string name="bottom_bar_style_md3_expressive_desc">Pure Material Design 3 Expressive floating pill bar with dynamic tonal surface and spring indicator</string>
 </resources>

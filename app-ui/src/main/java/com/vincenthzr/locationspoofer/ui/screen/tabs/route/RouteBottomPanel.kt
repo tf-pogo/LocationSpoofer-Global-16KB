@@ -64,9 +64,11 @@ fun RouteBottomPanel(
 
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(22.dp),
-                color = MaterialTheme.colorScheme.surface,
-                shadowElevation = 8.dp
+                shape = RoundedCornerShape(28.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.97f),
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shadowElevation = 6.dp,
+                tonalElevation = 3.dp
             ) {
                 Box(modifier = Modifier.padding(14.dp)) {
                     when (stage) {
@@ -76,14 +78,17 @@ fun RouteBottomPanel(
                                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                // 确认添加路点
+                                // 确认添加路点（MD3 Expressive 主操作胶囊按钮）
                                 Button(
                                     onClick = onConfirmPoint,
                                     modifier = Modifier
                                         .weight(1.2f)
-                                        .height(50.dp),
-                                    shape = RoundedCornerShape(16.dp),
-                                    colors = ButtonDefaults.buttonColors(containerColor = AccentBlue)
+                                        .height(52.dp),
+                                    shape = CircleShape,
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = MaterialTheme.colorScheme.primary,
+                                        contentColor = MaterialTheme.colorScheme.onPrimary
+                                    )
                                 ) {
                                     Icon(
                                         Icons.Rounded.AddLocation,
@@ -93,24 +98,24 @@ fun RouteBottomPanel(
                                     Spacer(Modifier.width(6.dp))
                                     Text(
                                         if (routePoints.isEmpty()) stringResource(R.string.add_start_point) else stringResource(R.string.add_nth_point, routePoints.size + 1),
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 14.sp
+                                        style = MaterialTheme.typography.labelLarge,
+                                        fontWeight = FontWeight.Bold
                                     )
                                 }
 
-                                // 完成规划
-                                Button(
+                                // 完成规划（MD3 Expressive 色调次操作胶囊按钮）
+                                FilledTonalButton(
                                     onClick = onFinishSelecting,
                                     enabled = routePoints.size >= 2,
                                     modifier = Modifier
                                         .weight(1f)
-                                        .height(50.dp),
-                                    shape = RoundedCornerShape(16.dp),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = AccentGreen,
-                                        disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(
-                                            alpha = 0.5f
-                                        )
+                                        .height(52.dp),
+                                    shape = CircleShape,
+                                    colors = ButtonDefaults.filledTonalButtonColors(
+                                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.6f),
+                                        disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                                     )
                                 ) {
                                     Icon(
@@ -121,8 +126,8 @@ fun RouteBottomPanel(
                                     Spacer(Modifier.width(6.dp))
                                     Text(
                                         stringResource(R.string.finish_selecting),
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 14.sp
+                                        style = MaterialTheme.typography.labelLarge,
+                                        fontWeight = FontWeight.Bold
                                     )
                                 }
                             }
@@ -134,20 +139,24 @@ fun RouteBottomPanel(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                OutlinedButton(
+                                FilledTonalButton(
                                     onClick = onRestartSelecting,
                                     modifier = Modifier
                                         .weight(1f)
-                                        .height(50.dp),
-                                    contentPadding = PaddingValues(horizontal = 4.dp),
-                                    shape = RoundedCornerShape(16.dp)
+                                        .height(52.dp),
+                                    contentPadding = PaddingValues(horizontal = 6.dp),
+                                    shape = CircleShape,
+                                    colors = ButtonDefaults.filledTonalButtonColors(
+                                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                        contentColor = MaterialTheme.colorScheme.onSurface
+                                    )
                                 ) {
                                     Icon(
                                         Icons.Rounded.Refresh,
                                         null,
                                         modifier = Modifier.size(16.dp)
                                     )
-                                    Spacer(Modifier.width(3.dp))
+                                    Spacer(Modifier.width(4.dp))
                                     Text(
                                         stringResource(R.string.reselect),
                                         fontWeight = FontWeight.SemiBold,
@@ -156,20 +165,24 @@ fun RouteBottomPanel(
                                     )
                                 }
 
-                                OutlinedButton(
+                                FilledTonalButton(
                                     onClick = onSaveRoute,
                                     modifier = Modifier
                                         .weight(1f)
-                                        .height(50.dp),
-                                    contentPadding = PaddingValues(horizontal = 4.dp),
-                                    shape = RoundedCornerShape(16.dp)
+                                        .height(52.dp),
+                                    contentPadding = PaddingValues(horizontal = 6.dp),
+                                    shape = CircleShape,
+                                    colors = ButtonDefaults.filledTonalButtonColors(
+                                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                                    )
                                 ) {
                                     Icon(
                                         Icons.Rounded.BookmarkAdd,
                                         null,
                                         modifier = Modifier.size(16.dp)
                                     )
-                                    Spacer(Modifier.width(3.dp))
+                                    Spacer(Modifier.width(4.dp))
                                     Text(
                                         stringResource(R.string.bookmark),
                                         fontWeight = FontWeight.SemiBold,
@@ -182,10 +195,13 @@ fun RouteBottomPanel(
                                     onClick = onStartPlanning,
                                     modifier = Modifier
                                         .weight(1.35f)
-                                        .height(50.dp),
-                                    contentPadding = PaddingValues(horizontal = 8.dp),
-                                    shape = RoundedCornerShape(16.dp),
-                                    colors = ButtonDefaults.buttonColors(containerColor = AccentBlue)
+                                        .height(52.dp),
+                                    contentPadding = PaddingValues(horizontal = 10.dp),
+                                    shape = CircleShape,
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = MaterialTheme.colorScheme.primary,
+                                        contentColor = MaterialTheme.colorScheme.onPrimary
+                                    )
                                 ) {
                                     Icon(
                                         Icons.Rounded.PlayArrow,
@@ -195,8 +211,8 @@ fun RouteBottomPanel(
                                     Spacer(Modifier.width(5.dp))
                                     Text(
                                         stringResource(R.string.start_simulation),
+                                        style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
-                                        fontSize = 14.sp,
                                         maxLines = 1
                                     )
                                 }
@@ -218,7 +234,7 @@ fun RouteBottomPanel(
                                         modifier = Modifier
                                             .size(10.dp)
                                             .clip(CircleShape)
-                                            .background(AccentGreen)
+                                            .background(MaterialTheme.colorScheme.primary)
                                     )
                                     Spacer(Modifier.width(8.dp))
                                     Text(
@@ -231,12 +247,12 @@ fun RouteBottomPanel(
 
                                 Button(
                                     onClick = onStopRoute,
-                                    shape = RoundedCornerShape(16.dp),
+                                    shape = CircleShape,
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = MaterialTheme.colorScheme.errorContainer,
-                                        contentColor = MaterialTheme.colorScheme.error
+                                        contentColor = MaterialTheme.colorScheme.onErrorContainer
                                     ),
-                                    modifier = Modifier.height(46.dp)
+                                    modifier = Modifier.height(48.dp)
                                 ) {
                                     Icon(
                                         Icons.Rounded.StopCircle,

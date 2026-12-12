@@ -26,8 +26,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.data.model.AppState
+import com.vincenthzr.locationspoofer.data.model.BottomBarStyle
 import com.vincenthzr.locationspoofer.ui.components.AppMapController
 import com.vincenthzr.locationspoofer.ui.components.AppMapView
+import com.vincenthzr.locationspoofer.ui.components.ExpressiveFloatingBottomBar
+import com.vincenthzr.locationspoofer.ui.components.ExpressiveNavTab
 import com.vincenthzr.locationspoofer.ui.components.map.LocalMapOverlayTouchBlocker
 import com.vincenthzr.locationspoofer.ui.components.map.MapOverlayTouchBlocker
 import com.vincenthzr.locationspoofer.ui.components.map.excludeFromMapTouch
@@ -130,36 +133,59 @@ fun MainScaffoldScreen(
                             .excludeFromMapTouch("main_bottom_bar"),
                         contentAlignment = Alignment.BottomCenter
                     ) {
-                        AndroidFloatingBottomBar(
-                            selectedIndex = { selectedTab },
-                            onSelected = selectPage,
-                            backdrop = backdrop,
-                            tabsCount = pageCount
-                        ) {
-                            BottomTab.values().forEachIndexed { index, tab ->
-                                val isSelected = selectedTab == index
-                                FloatingBottomBarItem(
-                                    modifier = Modifier.defaultMinSize(minWidth = 76.dp),
-                                    onClick = { selectPage(index) }
+                        val navTabs = BottomTab.values().map { tab ->
+                            ExpressiveNavTab(icon = tab.icon, label = tab.getLabel())
+                        }
+                        when (uiState.bottomBarStyle) {
+                            BottomBarStyle.MATERIAL_EXPRESSIVE -> {
+                                ExpressiveFloatingBottomBar(
+                                    tabs = navTabs,
+                                    selectedIndex = selectedTab,
+                                    onSelected = selectPage
+                                )
+                            }
+
+                            BottomBarStyle.LIQUID_GLASS -> {
+                                AndroidFloatingBottomBar(
+                                    selectedIndex = { selectedTab },
+                                    onSelected = selectPage,
+                                    backdrop = backdrop,
+                                    tabsCount = pageCount
                                 ) {
-                                    val label = tab.getLabel()
-                                    Icon(
-                                        imageVector = tab.icon,
-                                        contentDescription = label,
-                                        tint = if (isSelected) AccentBlue else MaterialTheme.colorScheme.onSurface.copy(
-                                            alpha = if (isDark) 0.65f else 0.70f
-                                        ),
-                                        modifier = Modifier.size(22.dp)
-                                    )
-                                    Text(
-                                        text = label,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                        color = if (isSelected) AccentBlue else MaterialTheme.colorScheme.onSurface.copy(
-                                            alpha = if (isDark) 0.65f else 0.70f
-                                        ),
-                                        maxLines = 1
-                                    )
+                                    BottomTab.values().forEachIndexed { index, tab ->
+                                        val isSelected = selectedTab == index
+                                        FloatingBottomBarItem(
+                                            modifier = Modifier.defaultMinSize(minWidth = 76.dp),
+                                            onClick = { selectPage(index) }
+                                        ) {
+                                            val label = tab.getLabel()
+                                            Icon(
+                                                imageVector = tab.icon,
+                                                contentDescription = label,
+                                                tint = if (isSelected) {
+                                                    MaterialTheme.colorScheme.primary
+                                                } else {
+                                                    MaterialTheme.colorScheme.onSurface.copy(
+                                                        alpha = if (isDark) 0.68f else 0.72f
+                                                    )
+                                                },
+                                                modifier = Modifier.size(22.dp)
+                                            )
+                                            Text(
+                                                text = label,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                                color = if (isSelected) {
+                                                    MaterialTheme.colorScheme.primary
+                                                } else {
+                                                    MaterialTheme.colorScheme.onSurface.copy(
+                                                        alpha = if (isDark) 0.68f else 0.72f
+                                                    )
+                                                },
+                                                maxLines = 1
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -170,7 +196,13 @@ fun MainScaffoldScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .layerBackdrop(backdrop)
+                    .then(
+                        if (uiState.bottomBarStyle == BottomBarStyle.LIQUID_GLASS) {
+                            Modifier.layerBackdrop(backdrop)
+                        } else {
+                            Modifier
+                        }
+                    )
             ) {
                 // 底层地图层（定位与路线 Tab 共享）
                 Box(modifier = Modifier.fillMaxSize()) {
@@ -217,7 +249,7 @@ fun MainScaffoldScreen(
                         Icon(
                             Icons.Rounded.AddLocationAlt,
                             contentDescription = null,
-                            tint = AccentBlue,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier
                                 .size(36.dp)
                                 .padding(bottom = 16.dp)

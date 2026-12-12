@@ -31,7 +31,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
 import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
-import top.yukonga.miuix.kmp.basic.Card as MiuixCard
+import com.vincenthzr.locationspoofer.ui.components.ExpressiveCard as MiuixCard
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

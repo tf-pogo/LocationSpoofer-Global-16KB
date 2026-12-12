@@ -450,4 +450,10 @@
     <string name="collection_stopping">جارٍ إنهاء الجمع…</string>
     <string name="collection_no_saved_points">لم يتم حفظ أي نقاط. تحقق من الموقع وأذونات الجمع ثم حاول مجددًا.</string>
     <string name="collection_info_save_failed">تعذر حفظ تفاصيل النقطة. حاول مجددًا.</string>
+    <string name="bottom_bar_style_title">نمط الشريط السفلي</string>
+    <string name="bottom_bar_style_subtitle">اختر بين الزجاج السائل الأصلي أو شريط Material Design 3 Expressive العائم</string>
+    <string name="bottom_bar_style_liquid_glass">زجاج سائل</string>
+    <string name="bottom_bar_style_liquid_glass_desc">تأثير الزجاج السائل الأصلي مع التمويه والانعكاس</string>
+    <string name="bottom_bar_style_md3_expressive">MD3 Expressive</string>
+    <string name="bottom_bar_style_md3_expressive_desc">شريط Material Design 3 Expressive العائم بالألوان الديناميكية والحركة المرنة</string>
 </resources>

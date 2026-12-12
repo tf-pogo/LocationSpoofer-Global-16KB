@@ -44,8 +44,9 @@ fun StartSpoofingDialog(
         )
     ) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
-            color = AppColors.cardBackground(isDark),
+            shape = RoundedCornerShape(28.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            tonalElevation = 6.dp,
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .imePadding()
@@ -217,9 +218,10 @@ fun StartSpoofingDialog(
                         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
                             keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
                         ),
+                        shape = RoundedCornerShape(16.dp),
                         colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = AccentBlue,
-                            focusedLabelColor = AccentBlue
+                            focusedBorderColor = MaterialTheme.colorScheme.primary,
+                            focusedLabelColor = MaterialTheme.colorScheme.primary
                         )
                     )
                 }
@@ -229,16 +231,22 @@ fun StartSpoofingDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End
                 ) {
-                    TextButton(onClick = onDismiss) {
+                    TextButton(
+                        onClick = onDismiss,
+                        shape = androidx.compose.foundation.shape.CircleShape
+                    ) {
                         Text(stringResource(R.string.cancel))
                     }
                     Spacer(Modifier.width(8.dp))
                     Button(
                         onClick = onConfirm,
-                        shape = RoundedCornerShape(8.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = AccentBlue)
+                        shape = androidx.compose.foundation.shape.CircleShape,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        )
                     ) {
-                        Text(stringResource(R.string.start_simulation))
+                        Text(stringResource(R.string.start_simulation), fontWeight = FontWeight.Bold)
                     }
                 }
             }

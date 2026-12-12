@@ -42,7 +42,7 @@ import com.vincenthzr.locationspoofer.viewmodel.setSystemHookGlobalMode
 import com.vincenthzr.locationspoofer.viewmodel.setForceLocationEnabled
 import com.vincenthzr.locationspoofer.viewmodel.selectAllUserAppsForSystemHook
 import com.vincenthzr.locationspoofer.viewmodel.clearAllSystemHookApps
-import top.yukonga.miuix.kmp.basic.Card as MiuixCard
+import com.vincenthzr.locationspoofer.ui.components.ExpressiveCard as MiuixCard
 
 private enum class SystemHookFilterTab {
     All,

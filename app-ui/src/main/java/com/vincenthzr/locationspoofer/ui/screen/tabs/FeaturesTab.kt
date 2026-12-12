@@ -152,12 +152,16 @@ fun FeaturesTab(
             ) {
                 Box(
                     modifier = Modifier
-                        .size(42.dp)
-                        .clip(RoundedCornerShape(13.dp))
-                        .background(AccentBlue.copy(alpha = 0.14f)),
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(MaterialTheme.colorScheme.primaryContainer),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Rounded.Extension, null, tint = AccentBlue)
+                    Icon(
+                        Icons.Rounded.Extension,
+                        null,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
                 }
                 Spacer(Modifier.width(12.dp))
                 Column {

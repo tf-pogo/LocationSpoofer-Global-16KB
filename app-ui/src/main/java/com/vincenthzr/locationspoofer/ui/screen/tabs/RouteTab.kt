@@ -337,7 +337,7 @@ fun RouteTab(
                     Icon(
                         Icons.Rounded.AddLocationAlt,
                         contentDescription = null,
-                        tint = AccentBlue,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
                             .align(Alignment.Center)
                             .size(36.dp)
@@ -349,7 +349,7 @@ fun RouteTab(
                     Icon(
                         Icons.Rounded.PersonPin,
                         contentDescription = null,
-                        tint = AccentOrange,
+                        tint = MaterialTheme.colorScheme.tertiary,
                         modifier = Modifier
                             .align(Alignment.Center)
                             .size(36.dp)
@@ -357,7 +357,7 @@ fun RouteTab(
                     )
                 }
 
-                // 顶部操作卡片：包含路径点统计与撤销操作（搜索激活时隐藏，避免与顶部搜索栏发生遮挡）
+                // 顶部操作胶囊：包含路径点统计与撤销操作（MD3 Expressive 全胶囊）
                 if (routePoints.isNotEmpty() && (stage == RoutePlanStage.IDLE || stage == RoutePlanStage.SELECTING) && !searchActive) {
                     Surface(
                         modifier = Modifier
@@ -366,9 +366,10 @@ fun RouteTab(
                             .padding(top = 12.dp)
                             .excludeFromMapTouch("route_top_bar")
                             .animateContentSize(),
-                        shape = RoundedCornerShape(20.dp),
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-                        shadowElevation = 8.dp
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.96f),
+                        shadowElevation = 6.dp,
+                        tonalElevation = 3.dp
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
@@ -379,12 +380,12 @@ fun RouteTab(
                                 modifier = Modifier
                                     .size(28.dp)
                                     .clip(CircleShape)
-                                    .background(AccentBlue.copy(alpha = 0.12f)),
+                                    .background(MaterialTheme.colorScheme.primaryContainer),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
                                     "${routePoints.size}",
-                                    color = AccentBlue,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp
                                 )
@@ -393,24 +394,24 @@ fun RouteTab(
                             Text(
                                 stringResource(R.string.selected_waypoints_count, routePoints.size),
                                 fontSize = 13.5.sp,
-                                fontWeight = FontWeight.Medium,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
 
                             VerticalDivider(
                                 modifier = Modifier.height(18.dp),
-                                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
+                                color = MaterialTheme.colorScheme.outlineVariant
                             )
 
                             // 撤销上一个点
                             IconButton(
                                 onClick = { viewModel.undoLastRoutePoint() },
-                                modifier = Modifier.size(28.dp)
+                                modifier = Modifier.size(30.dp)
                             ) {
                                 Icon(
                                     Icons.AutoMirrored.Rounded.Undo,
                                     contentDescription = stringResource(R.string.undo),
-                                    tint = AccentOrange,
+                                    tint = MaterialTheme.colorScheme.tertiary,
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -418,12 +419,12 @@ fun RouteTab(
                             // 全部清除 / 重新选点
                             IconButton(
                                 onClick = { viewModel.restartSelectingPoints() },
-                                modifier = Modifier.size(28.dp)
+                                modifier = Modifier.size(30.dp)
                             ) {
                                 Icon(
                                     Icons.Rounded.DeleteSweep,
                                     contentDescription = stringResource(R.string.reselect),
-                                    tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
+                                    tint = MaterialTheme.colorScheme.error,
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
